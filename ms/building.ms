@@ -10,3 +10,4 @@ Building = class
     
   end
   
+end

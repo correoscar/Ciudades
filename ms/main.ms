@@ -3,6 +3,16 @@ init = function()
   //Estado general del juego
   // menu, game, ranking, end
   status = "menu" 
+  debugState = "off"
+  
+  //Clases
+  menu = new Menu
+  game = new Game
+  lan = new Language
+  debug = new Debug
+  credits = new Credits
+  help = new Help
+
   
   //Parametros del juego
   movilidad = 0 // calidad de la movilidad
@@ -11,14 +21,38 @@ init = function()
   economía = 0 // grado de riqueza de la ciudad
   recursos = 0 // consumo de recursos y su reciclado
   
+  //Probando fuentes
+  /*
+  AESystematic, Alkhemikal, AlphaBeta, Arpegius, Awesome, BitCell, Blocktopia, 
+  Comicoro, Commodore64, DigitalDisco, Edunline, EnchantedSword, EnterCommand, 
+  Euxoi, FixedBold, GenericMobileSystem, GrapeSoda, JupiterCrash, Kapel, KiwiSoda, 
+  Litebulb8bit, LycheeSoda, MisterPixel, ModernDos, NokiaCellPhone, PearSoda, 
+  PixAntiqua, PixChicago, PixelArial, PixelOperator, Pixellari, Pixolde, 
+  PlanetaryContact, PressStart2P, RainyHearts, RetroGaming, Revolute, Romulus, 
+  Scriptorium, Squarewave, Thixel, Unbalanced, UpheavalPro, VeniceClassic, ZXSpectrum, 
+  Zepto*/
+  
+  //Cargando fuente
+  screen.loadFont("MisterPixel")
+
+  //Pruebas
+  debug.addValue("status", status)
+  debug.addValue("debug", debugstate)
+  
 end
 
+//UPDATE
 update = function()
   
   if status == "menu" then
-    updateMenu()
+    
+    menu.updateMenu()
   elsif status == "game" then
-    updateGame()
+    game.updateGame()
+elsif status == "help" then
+    help.updateHelp()
+elsif status == "credits" then
+    credits.updateCredits()    
   elsif status == "ranking" then
     updateRanking()
   elsif status == "end" then
@@ -27,7 +61,27 @@ update = function()
   
 end
 
+//DRAW
 draw = function()
+  if status == "menu" then
+    //screen.setFont("MisterPixel")
+    menu.drawMenu()
+    //screen.drawTextOutline("Menu",0,0,30, "#F00")
+  elsif status == "game" then
+    game.drawGame()
+  elsif status == "help" then
+    help.drawHelp()
+  elsif status == "credits" then
+    credits.drawCredits()    
+  elsif status == "ranking" then
+    drawRanking()
+  elsif status == "end" then
+    drawEnd()
+  end
+  
+  if debugState == "on" then
+    debug.drawDebug()
+  end 
   
   
 end
