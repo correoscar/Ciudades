@@ -12,7 +12,7 @@ init = function()
   debug = new Debug
   credits = new Credits
   help = new Help
-
+  musica = new Music
   
   //Parametros del juego
   movilidad = 0 // calidad de la movilidad
@@ -39,16 +39,22 @@ init = function()
   debug.addValue("status", status)
   debug.addValue("debug", debugstate)
   
+  
+  //Encendiendo musica
+  musica.init()
+  
+  
 end
 
 //UPDATE
 update = function()
   
   if status == "menu" then
-    
     menu.updateMenu()
+    //musica.cambiarCancion(1)
   elsif status == "game" then
     game.updateGame()
+    //musica.cambiarCancion(2)
 elsif status == "help" then
     help.updateHelp()
 elsif status == "credits" then
@@ -58,6 +64,10 @@ elsif status == "credits" then
   elsif status == "end" then
     updateEnd()
   end
+  
+  
+  //Revisar posición de música
+  musica.revisarBucle()
   
 end
 
