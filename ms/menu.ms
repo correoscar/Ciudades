@@ -1,7 +1,5 @@
 Menu = class
   
-
-  
   punto = object
     x = 0
     y = 0
@@ -28,7 +26,6 @@ Menu = class
       
       //Generamos vehículos.
       vehiculos = []
-      
       lineas = []
       
   end
@@ -39,7 +36,14 @@ Menu = class
     punto.y = punto.y + punto.velocity * sin(radianes)
   end
 
-
+  
+  // ****************
+  // INIT
+  // ****************
+  init = function()
+    
+    musica = audio.playMusic("musica1",1,1)	
+  end
 
   // *****************    
   // UPDATE
@@ -60,6 +64,7 @@ Menu = class
         if mouse.x > -30 and mouse.x < 43 and mouse.y > -52 and mouse.y < -37 then
             print("¡Has hecho clic en JUGAR!")
             global.status = "game"
+            global.tiempo = 60*10
         end
         
         // Ayuda

@@ -9,12 +9,117 @@ Game = class
     //Objetos
     l = new Language
     m = new Mapa
+    s = new Submenu
 
     //Fuente
     screen.loadFont("MisterPixel")
-  
+    
+    
+    //Variables generales
+    
     //Tiempo
-    tiempo = 15*60
+    tiempo = 60*10
+    edificio_seleccionado = -1
+    
+    //Marcadores
+    movilidad = 0
+    mambiente = 0
+    bienestar = 0
+    recursos = 0
+    
+    //Panel casas
+    pagina_actual = 1
+    max_pagina = 5
+    _x = -163
+    _y = 38
+    dibujo = 1
+
+    //Categorias
+    categories = ["Viviendas","Servicios públicos","Empresas", "Cultura y ocio", "Movilidad", "Espacios verdes"]
+    
+    //Construcciones
+    buildings = [
+    new Building("1", "Viviendas", "Unifamiliar","bla bla bla bla bla bla bla bla blA BLA BLA BLA BLA", 0, 1, 2, 1),
+    new Building("2", "Viviendas", "Apartamentos","BLE BLE BELE BLE CLE CLD ELLE ELLD LELELE LEL ELLE LE", 0, 1, 2, 1),
+    new Building("3", "Viviendas", "Residencial","CKCK CKKC KKC KKC CCKKCCC  KKKC KKC KKC KKKC  CCC KK", 0, 1, 2, 1),
+    new Building("4", "Viviendas", "Bloque viviendas","DFF DDKK DKK DKK KKD KKKD KKKD KKKD KKKD KKD KKKD KKDD", 0, 1, 2, 1),
+    new Building("5", "Viviendas", "Gran bloque v.","RKKR KKR KK RKK RKK RKKWKKW KWKW KWK WKKK WKKW KKWKK WKKW", 0, 1, 2, 1),
+    new Building("6", "Viviendas", "Residencia","EJE JE JJEJJ EJJJE JJSJJ SJJ SJJ SJJ SJJJ SJJJJ SJJJS JJJS JJ", 0, 1, 2, 1),
+    new Building("7", "Viviendas", "Hotel","", 0, 1, 2, 1),
+    new Building("8", "Viviendas", "Gran Hotel","", 0, 1, 2, 1),
+    
+    // Servicios públicos
+    new Building("9", "Servicios públicos", "Bomberos","", 0, 1, 2, 1),
+    new Building("10", "Servicios públicos", "Policía","", 1, 0, 2, 0),
+    new Building("11", "Servicios públicos", "Colegio","", -1, 0, 2, 0),
+    new Building("12", "Servicios públicos", "Universidad","", -1, 0, 2, 1),
+    new Building("13", "Servicios públicos", "C. de salud","", 0, 0, 2, 0),
+    new Building("14", "Servicios públicos", "Hospital","", -1, 0, 3, -1),
+    new Building("15", "Servicios públicos", "Reciclaje","", 0, 2, 0, 3),
+    new Building("16", "Servicios públicos", "Depuradora","", 0, 3, -1, 3),
+    //new Building("9", "Servicios públicos", "Ayuntamiento", -1, 0, 1, 1),
+    
+    // Empresas
+    new Building("17", "Empresas", "Fábrica","", -2, -3, -1, 1),
+    new Building("18", "Empresas", "Oficinas","", -1, 0, 0, 0),
+    new Building("19", "Empresas", "Centro logístico","", -3, -2, 0, 0),
+    new Building("20", "Empresas", "Planta solar","", 0, 2, 0, 3),
+    new Building("21", "Empresas", "Parque eólico","", 0, 2, -1, 3),
+    new Building("22", "Empresas", "Centro de datos","", 0, -2, 0, -2),
+    new Building("23", "Empresas", "Pequeño comercio","", -1, -1, 2, 0),
+    new Building("24", "Empresas", "Centro comercial","", -1, -1, 2, 0),
+    
+    // Cultura y ocio
+    new Building("25", "Cultura y ocio", "Museo","", 0, 0, 2, 0),
+    new Building("26", "Cultura y ocio", "Cine","", -1, 0, 2, -1),
+    new Building("27", "Cultura y ocio", "Galería de arte","", 0, 0, 2, 0),
+    new Building("28", "Cultura y ocio", "Teatro","", 0, 0, 2, 0),
+    new Building("29", "Cultura y ocio", "Biblioteca","", 0, 0, 2, 0),
+    new Building("30", "Cultura y ocio", "Centro cultural","", 0, 0, 2, 0),
+    new Building("31", "Cultura y ocio", "Auditorio","", -1, 0, 2, -1),
+    new Building("32", "Cultura y ocio", "Sala de conciertos","", -1, 0, 2, -1),
+    
+    // Movilidad
+    new Building("33", "Movilidad", "Estación de tren","", 3, 2, 1, 2),
+    new Building("34", "Movilidad", "Parking","", 1, -2, 0, -1),
+    new Building("35", "Movilidad", "E. autobuses","", 2, 1, 1, 1),
+    new Building("36", "Movilidad", "Intercambiadores","", 3, 1, 1, 1),
+    new Building("37", "Movilidad", "E. bicicletas","", 1, 2, 1, 2),
+    new Building("38", "Movilidad", "Car sharing","", 1, 1, 0, 2),
+    new Building("39", "Movilidad", "Aeropuerto","", 1, 1, 0, 2),
+    new Building("40", "Movilidad", "E. de metro","", 3, 2, 1, 2),
+    
+    // Espacios verdes y deportivos
+    new Building("41", "Espacios verdes", "Jardines","", 0, 1, 1, 0),
+    new Building("42", "Espacios verdes", "Parques","", 0, 2, 3, 1),
+    new Building("43", "Espacios verdes", "Zonas deportivas","", 0, 0, 2, 0),
+    new Building("44", "Espacios verdes", "Estadios","", -3, -1, 2, -2),
+    new Building("45", "Espacios verdes", "Bosques urbanos","", 0, 3, 2, 3),
+    new Building("46", "Espacios verdes", "Piscinas","", 0, 0, 2, -2),
+    new Building("47", "Espacios verdes", "Huertos urbanos","", 0, 2, 2, 2),
+    new Building("48", "Espacios verdes", "Polideportivos","", 0, 0, 2, -1)
+    ]
+    
+    
+    //Creando mapa
+    mapa = []
+    mapa = m.crearMapa()
+    print("Creando mapa")
+    
+    //Limpiamos pantalla la primera vez.
+    screen.clear
+  
+  end
+  
+  // ****************
+  // INIT
+  // ****************
+  init = function()
+    
+    musica = audio.playMusic("musica2")	
+    
+    //Tiempo
+    tiempo = 10*60
     
     //Marcadores
     movilidad = 0
@@ -29,87 +134,6 @@ Game = class
     _y = 38
     dibujo = 1
     
-    categories = ["Viviendas","Servicios públicos","Empresas", "Cultura y ocio", "Movilidad", "Espacios verdes"]
-    
-    
-    buildings = [
-    new Building("1", "Viviendas", "Unifamiliar", 0, 1, 2, 1),
-    new Building("2", "Viviendas", "Apartamentos", 0, 1, 2, 1),
-    new Building("3", "Viviendas", "Residencial", 0, 1, 2, 1),
-    new Building("4", "Viviendas", "Bloque viviendas", 0, 1, 2, 1),
-    new Building("5", "Viviendas", "Gran bloque v.", 0, 1, 2, 1),
-    new Building("6", "Viviendas", "Residencia", 0, 1, 2, 1),
-    new Building("7", "Viviendas", "Hotel", 0, 1, 2, 1),
-    new Building("8", "Viviendas", "Gran Hotel", 0, 1, 2, 1),
-    
-    // Servicios públicos
-    new Building("9", "Servicios públicos", "Bomberos", 0, 1, 2, 1),
-    new Building("10", "Servicios públicos", "Policía", 1, 0, 2, 0),
-    new Building("11", "Servicios públicos", "Colegio", -1, 0, 2, 0),
-    new Building("12", "Servicios públicos", "Universidad", -1, 0, 2, 1),
-    new Building("13", "Servicios públicos", "C. de salud", 0, 0, 2, 0),
-    new Building("14", "Servicios públicos", "Hospital", -1, 0, 3, -1),
-    new Building("15", "Servicios públicos", "Reciclaje", 0, 2, 0, 3),
-    new Building("16", "Servicios públicos", "Depuradora", 0, 3, -1, 3),
-    //new Building("9", "Servicios públicos", "Ayuntamiento", -1, 0, 1, 1),
-    
-    // Empresas
-    new Building("17", "Empresas", "Fábrica", -2, -3, -1, 1),
-    new Building("18", "Empresas", "Oficinas", -1, 0, 0, 0),
-    new Building("19", "Empresas", "Centro logístico", -3, -2, 0, 0),
-    new Building("20", "Empresas", "Planta solar", 0, 2, 0, 3),
-    new Building("21", "Empresas", "Parque eólico", 0, 2, -1, 3),
-    new Building("22", "Empresas", "Centro de datos", 0, -2, 0, -2),
-    new Building("23", "Empresas", "Pequeño comercio", -1, -1, 2, 0),
-    new Building("24", "Empresas", "Centro comercial", -1, -1, 2, 0),
-    
-    // Cultura y ocio
-    new Building("25", "Cultura y ocio", "Museo", 0, 0, 2, 0),
-    new Building("26", "Cultura y ocio", "Cine", -1, 0, 2, -1),
-    new Building("27", "Cultura y ocio", "Galería de arte", 0, 0, 2, 0),
-    new Building("28", "Cultura y ocio", "Teatro", 0, 0, 2, 0),
-    new Building("29", "Cultura y ocio", "Biblioteca", 0, 0, 2, 0),
-    new Building("30", "Cultura y ocio", "Centro cultural", 0, 0, 2, 0),
-    new Building("31", "Cultura y ocio", "Auditorio", -1, 0, 2, -1),
-    new Building("32", "Cultura y ocio", "Sala de conciertos", -1, 0, 2, -1),
-    
-    // Movilidad
-    new Building("33", "Movilidad", "Estación de tren", 3, 2, 1, 2),
-    new Building("34", "Movilidad", "Parking", 1, -2, 0, -1),
-    new Building("35", "Movilidad", "E. autobuses", 2, 1, 1, 1),
-    new Building("36", "Movilidad", "Intercambiadores", 3, 1, 1, 1),
-    new Building("37", "Movilidad", "E. bicicletas", 1, 2, 1, 2),
-    new Building("38", "Movilidad", "Car sharing", 1, 1, 0, 2),
-    new Building("39", "Movilidad", "Aeropuerto", 1, 1, 0, 2),
-    new Building("40", "Movilidad", "E. de metro", 3, 2, 1, 2),
-    
-    // Espacios verdes y deportivos
-    new Building("41", "Espacios verdes", "Jardines", 0, 1, 1, 0),
-    new Building("42", "Espacios verdes", "Parques", 0, 2, 3, 1),
-    new Building("43", "Espacios verdes", "Zonas deportivas", 0, 0, 2, 0),
-    new Building("44", "Espacios verdes", "Estadios", -3, -1, 2, -2),
-    new Building("45", "Espacios verdes", "Bosques urbanos", 0, 3, 2, 3),
-    new Building("46", "Espacios verdes", "Piscinas", 0, 0, 2, -2),
-    new Building("47", "Espacios verdes", "Huertos urbanos", 0, 2, 2, 2),
-    new Building("48", "Espacios verdes", "Polideportivos", 0, 0, 2, -1)
-    ]
-    
-    
-    //Creando mapa
-    mapa = []
-    mapa = m.crearMapa()
-    print("Creando mapa")
-
-    //Limpiamos pantalla la primera vez.
-    screen.clear
-  
-  end
-  
-  // ****************
-  // INIT
-  // ****************
-  init = function()
-    musica2 = audio.playMusic("musica1")	
   end
 
   
@@ -131,30 +155,64 @@ Game = class
     
     //Con ratón
     if mouse.press then
+        
+        local pasa = false
+      
         // Salir
         if mouse.x > 143 and mouse.x < 170 and mouse.y > -94 and mouse.y < -84 then
             print("¡Has hecho clic en SALIR!")
             global.status = "menu"
+            pasa = true
         end
         
-        //Nuevo método de colisiones
+        //Flechas del menu izquierda y derecha.
         if (spriteHit( mouse.x, mouse.y, "flecha_izq")) then
           print("Izquierda")
           if (pagina_actual > 1) then
             pagina_actual = pagina_actual - 1
           end
+          s.cerrarSubmenu()
+          pasa = true
         end
         
-        if (spriteHit( mouse.x, mouse.y, "flecha_der")) then
+        if (spriteHit(mouse.x, mouse.y, "flecha_der")) then
           print("Derecha")
           if (pagina_actual < 6) then
             pagina_actual = pagina_actual + 1
           end
+          s.cerrarSubmenu()
+          pasa = true
         end
         
+        //Elementos del menu de seleccion de edificio
+        
+        for i=1 to buildings.length by 1
+          if (spriteHit(mouse.x, mouse.y, "" + i)) then
+            if (i > -1) then
+              print("Edificio seleccionado " + i)
+              s.abrirSubmenu(buildings[i-1].nombre,buildings[i-1].descripcion,i-1)
+              edificio_seleccionado = i
+              pasa = true
+            end
+          end    
+        end
+        
+        //Ahora que zona de la ciudad ha seleccionado
+        if (spriteHit(mouse.x, mouse.y, "" + 0) and edificio_seleccionado > 0 and pasa==false) then
+          print("Ratón en posición x:" + mouse.x + ", y:"+ mouse.y)
+          print("Clic en mapa: " + ", edificio seleccionado: " + edificio_seleccionado)
+          m.colocarEdificio(mouse.x, mouse.y, edificio_seleccionado)
+        end
         
     end
     
+    
+    //Actualizando el menu extra
+    //PANEL EXTRA
+    if (s.sub_estado == "abriendo" or s.sub_estado == "cerrando" or s.sub_estado == "ok" ) then
+        
+        s.update()
+    end
     
     //Actualizando lista de objetos del menu
     //menu_casas 
@@ -162,8 +220,25 @@ Game = class
     
     //Actualizando lista de mapa
     
-   
     
+    //RELOJ
+    total = ceil(tiempo)
+    minutes = floor(total / 60)
+    seconds = total % 60
+    if (minutes.toString().length == 1) then
+      minutes = "0" + minutes
+    end
+        
+    if (seconds.toString().length == 1) then
+      seconds = "0" + seconds
+    end
+    if (tiempo <= 0) then
+      //tiempo finalizado
+      global.status = "menu"
+      cambioEstado = 1
+    end
+    
+
   end
   
   
@@ -178,7 +253,7 @@ Game = class
         screen.setFont("MisterPixel")
         
         //Mapa
-        print (mapa[10][10])
+        //print (mapa[10][10])
         m.drawMap(mapa)        
         
     
@@ -188,28 +263,8 @@ Game = class
         screen.drawTextOutline(l.getPhrase("menu_titulo_2"),-138,82,10,"rgb(44,146,197)")
         screen.drawText(l.getPhrase("menu_titulo_2"),-138,82,10,"rgb(227,255,255)")
     
-        //Panel de tiempo
-        total = ceil(tiempo)
-        minutes = floor(total / 60)
-        seconds = total % 60
-        
-        if (minutes.toString().length == 1) then
-          minutes = "0" + minutes
-          //print("Longitud minutos: " + minutes.toString().length)
-        else
-          //print("Longitud minutos: " + minutes.toString().length)
-        end
-        
-        if (seconds.toString().length == 1) then
-          seconds = "0" + seconds
-          //print("Longitud seconds: " + seconds.toString().length)
-        else
-          //print("Longitud seconds: " + seconds.toString().length)
-        end
-        
-        
-        
-        
+
+        //RELOJ
         screen.fillRoundRect(151,85,50,20,4,"rgb(227,255,255)")
         screen.drawRoundRect(151,85,50,20,4,"rgb(44,146,197)")
         screen.drawText( minutes + ":" + seconds,152,86,10,"rgb(0,2,2)")
@@ -241,7 +296,6 @@ Game = class
         screen.fillRoundRect(-151,0,48,136, 5,"rgb(198,236,255)")
         screen.drawRoundRect(-151,0,48,136, 5,"rgb(44,146,197)")
         screen.drawText("" + categories[pagina_actual - 1],-151,60,4,"rgb(33,147,147)")
-        
         _x = -163
         _y = 48
         for build in buildings
@@ -260,8 +314,10 @@ Game = class
         end
         
 
-
-        
+        //PANEL EXTRA
+        if (s.sub_estado == "abriendo" or s.sub_estado == "cerrando" or s.sub_estado == "ok" ) then
+          s.draw()
+        end
         
         //FLECHAS
         screen.drawSprite("flecha_izq",-166,-60,10,10)

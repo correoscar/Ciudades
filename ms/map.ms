@@ -1,6 +1,10 @@
 Mapa = class
   
-    
+    ANCHO_PASO = 24
+    ALTO_PASO = 6
+    ORIGEN_X = -192
+    ORIGEN_Y = 110
+    AJUSTE_Y = 0
     
     //Crear mapa aleatorio
     crearMapaDemo = function()
@@ -104,41 +108,9 @@ Mapa = class
     end
   
   
-    //Dibujar el mapa
-    /*
-    drawMap = function(mapa)
-          tile_x = -190
-          tile_y = 110
-          for x=0 to 36
-            
-            if (x % 2) == 0 then
-              tile_x = -180
-            else
-              tile_x = -192
-            end
-          
-            for y=0 to 16
-                
-                //screen.drawSprite("grass",tile_x,tile_y,30,30)
-                sprite = "" + mapa[x][y]
-                //print("Sprite: x: " + x + ", y:" + y + ", " + mapa[x][y])
-                screen.drawSprite(sprite,tile_x,tile_y,30,30)
-                tile_x = tile_x + 24
-            end
-            
-            tile_y = tile_y - 6
-          
-          end
-    end
-    */
-    
     // Dibujar el mapa isométrico escalonado
     drawMap = function(mapa)
-      local ANCHO_PASO = 24
-      local ALTO_PASO = 6
-      local ORIGEN_X = -192
-      local ORIGEN_Y = 110
-    
+
       for fila = 0 to mapa.length - 1
         local desfase = 0
         if fila % 2 == 0 then desfase = 12 end
@@ -150,6 +122,36 @@ Mapa = class
         end
       end
     end    
-
+    
+  // Coloca el edificio en la zona pulsada siempre que sea 0
+  colocarEdificio = function(x, y, edificio)
+    print("Llega a colocar " + x + ", " + y)
   
+    print("Buscando entre x:" + (x - 12)  + ", " + (x + 12))
+    print("               y:" + (y - 3)  + ", " + (y + 3))
+  
+    for fila = 0 to mapa.length - 1
+      local desfase = 0
+      if fila % 2 == 0 then desfase = 12 end
+  
+      for col = 0 to mapa[fila].length - 1
+        local px = ORIGEN_X + desfase + col * ANCHO_PASO
+        local py = ORIGEN_Y - fila * ALTO_PASO
+  
+        if ((x >= (px - 12) and x <= (px + 12)) and (y >= (py - 3) and y <= (py + 3))) then
+          print("Localizado en fila:" + fila + ",col: " + col)
+          if mapa[fila][col] == 0 then
+            mapa[fila][col] = edificio
+          end
+          return 1
+        end
+      end
+    end
+  
+    print("No hay casilla en esa posición")
+    return 0
   end
+      
+  
+  
+end

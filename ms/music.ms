@@ -4,12 +4,11 @@ Music = class
   music = ""
   
   init = function()
-      musica = audio.playMusic("musica1")	
+      musica = audio.playMusic("musica1",1,1)	
   end
   
-  
-  
   //Revisa si el bucle de canción ha terminado
+  // hay otra opción al poner musica con parametro ,1 y entra en bucle.
   revisarBucle = function()
     if (musica.getPosition() ==  musica.getDuration()) then
         musica.stop()
@@ -18,11 +17,13 @@ Music = class
 
   end
   
-  //Permite cambiar la cancion al numero X
+  //Permite cambiar la cancion a otra
+  // cancion - string - nombre de la cancion
   cambiarCancion = function(cancion)
-    musica.stop()
-    musica = audio.playMusic("musica" + cancion)	
-    musica.play()
+    if musica then
+      musica.stop()
+    end 
+    musica = audio.playMusic(cancion,1,1)
   end
   
   

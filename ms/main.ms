@@ -6,13 +6,14 @@ init = function()
   debugState = "off"
   
   //Clases
-  menu = new Menu
-  game = new Game
+  musica = new Music
   lan = new Language
   debug = new Debug
   credits = new Credits
   help = new Help
-  musica = new Music
+  menu = new Menu
+  game = new Game
+  
   
   //Parametros del juego
   movilidad = 0 // calidad de la movilidad
@@ -20,6 +21,7 @@ init = function()
   bienestar = 0 //grado de satisfacción de las personas
   economía = 0 // grado de riqueza de la ciudad
   recursos = 0 // consumo de recursos y su reciclado
+  cambioEstado = 0
   
   //Probando fuentes
   /*
@@ -39,9 +41,8 @@ init = function()
   debug.addValue("status", status)
   debug.addValue("debug", debugstate)
   
-  
-  //Encendiendo musica
-  musica.init()
+  //Lanzando menu
+  menu.init()
   
   
 end
@@ -51,13 +52,16 @@ update = function()
   
   if status == "menu" then
     menu.updateMenu()
-    //musica.cambiarCancion(1)
   elsif status == "game" then
-    game.updateGame()
-    //musica.cambiarCancion(2)
-elsif status == "help" then
+    if (cambioEstado == 1) then
+      game.init()
+      cambioEstado = 0
+    else
+      game.updateGame()
+    end
+  elsif status == "help" then
     help.updateHelp()
-elsif status == "credits" then
+  elsif status == "credits" then
     credits.updateCredits()    
   elsif status == "ranking" then
     updateRanking()
@@ -67,7 +71,7 @@ elsif status == "credits" then
   
   
   //Revisar posición de música
-  musica.revisarBucle()
+  //musica.revisarBucle()
   
 end
 
