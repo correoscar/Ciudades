@@ -1,9 +1,13 @@
 Mapa = class
   
-    ANCHO_PASO = 24
-    ALTO_PASO = 6
-    ORIGEN_X = -192
-    ORIGEN_Y = 110
+    //ANCHO_PASO = 24
+    //ALTO_PASO = 6
+    
+    ANCHO_PASO = 48
+    ALTO_PASO = 12
+    
+    ORIGEN_X = -250
+    ORIGEN_Y = 150
     AJUSTE_Y = 0
     
     //Crear mapa aleatorio
@@ -113,32 +117,33 @@ Mapa = class
 
       for fila = 0 to mapa.length - 1
         local desfase = 0
-        if fila % 2 == 0 then desfase = 12 end
+        if fila % 2 == 0 then desfase = 24 end
     
         for col = 0 to mapa[fila].length - 1
           local px = ORIGEN_X + desfase + col * ANCHO_PASO
           local py = ORIGEN_Y - fila * ALTO_PASO
-          screen.drawSprite("" + mapa[fila][col], px, py, 30, 30)
+          //screen.drawSprite("" + mapa[fila][col], px, py, 30, 30)
+          screen.drawSprite("" + mapa[fila][col], px, py, 60, 60)
         end
       end
     end    
     
   // Coloca el edificio en la zona pulsada siempre que sea 0
   colocarEdificio = function(x, y, edificio)
+
     print("Llega a colocar " + x + ", " + y)
-  
-    print("Buscando entre x:" + (x - 12)  + ", " + (x + 12))
-    print("               y:" + (y - 3)  + ", " + (y + 3))
+    print("Buscando entre x:" + (x - ANCHO_PASO/2)  + ", " + (x + ANCHO_PASO/2))
+    print("               y:" + (y - ALTO_PASO/2)  + ", " + (y + ALTO_PASO/2))
   
     for fila = 0 to mapa.length - 1
       local desfase = 0
-      if fila % 2 == 0 then desfase = 12 end
+      if fila % 2 == 0 then desfase = ANCHO_PASO/2 end
   
       for col = 0 to mapa[fila].length - 1
         local px = ORIGEN_X + desfase + col * ANCHO_PASO
-        local py = ORIGEN_Y - fila * ALTO_PASO
+        local py = ORIGEN_Y - fila * ALTO_PASO + AJUSTE_Y
   
-        if ((x >= (px - 12) and x <= (px + 12)) and (y >= (py - 3) and y <= (py + 3))) then
+        if ((x >= (px - ANCHO_PASO/2) and x <= (px + ANCHO_PASO/2)) and (y >= (py - ALTO_PASO/2) and y <= (py + ALTO_PASO/2))) then
           print("Localizado en fila:" + fila + ",col: " + col)
           if mapa[fila][col] == 0 then
             mapa[fila][col] = edificio

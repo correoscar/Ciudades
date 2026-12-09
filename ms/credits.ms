@@ -34,7 +34,7 @@ Credits = class
     //Con ratón
     if mouse.press then
         // En volver
-        if mouse.x > -41 and mouse.x < 41 and mouse.y > -95 and mouse.y < -81 then
+        if mouse.x > 97 and mouse.x < 173 and mouse.y > -97 and mouse.y < -81 then
             global.status = "menu"
         end
     end
@@ -46,20 +46,31 @@ Credits = class
   // ****************
   drawCredits = function()
     
+    screen.clear()
+    
+    screen.fillRect(0,0,682,366,"rgb(227,255,255)")
+    screen.fillRect(0,0,341,183,"rgb(2,2,2)")
+    screen.drawRect(0,0,341,183,"rgb(2,189,204)")
+    
     screen.setFont("MisterPixel")
-    screen.drawText(titulo,9,87,20,"rgb(44,146,197)")
+    screen.setLineWidth(4)
+    screen.drawTextOutline(l.getPhrase("menu_creditos"),0,90,14,"rgb(2,2,2)")
+    screen.drawText(l.getPhrase("menu_creditos"),0,90,14,"rgb(44,197,197)")
     
     //Vamos recortando el texto largo de las instrucciones
-
-    lineas = dividirTexto(texto, 300, 6)
+    screen.setDrawAnchor(-1, 1)
+    lineas = dividirTexto(texto, 340, 6)
+    print("Lineas length:" + lineas.length)
     for i = 0 to lineas.length - 1
-      screen.drawText(lineas[i],7,63 - i * 10, 6, "#FFFFFF")
+      screen.drawText(lineas[i],-150,63 - (i * 10), 5, "#FFFFFF")
     end
+    screen.setDrawAnchor(0,0)
     
     //Dibujar cuadro de volver
-    screen.drawRoundRect(0,-89,85,16,4,"rgb(65,120,147)")
-    screen.drawText("< VOLVER", 0,-89,10,"#fff")
-
+    screen.fillRoundRect(135,-89,76,20, 5,"rgb(1,75,106)")
+    screen.fillRoundRect(135,-89,74,16, 4,"rgb(2,189,204)")    
+    screen.drawText("< " + l.getPhrase("boton_volver"), 135,-89,6,"#fff")
+    
   end
 
 
@@ -67,32 +78,35 @@ Credits = class
   // dividirTexto
   // ****************
   dividirTexto = function(texto, anchoMaximo, tamano)
-    
-    palabras = texto.split(" ") //diviendo por el caracter espacio en blanco
-    lineas = [] //vector donde guardamos las lineas
-    linea = ""  //linea de texto cortada.
+    local salto = "#"
+    local lineas = []
   
-    for palabra in palabras
-      if linea == "" then
-        prueba = palabra
-      else
-        prueba = linea + " " + palabra
+    // Cada trozo entre "#" es un párrafo que empieza en línea nueva
+    for parrafo in texto.split(salto)
+      local linea = ""
+  
+      for palabra in parrafo.split(" ")
+        if palabra != "" then            // ignora espacios dobles
+          local prueba = palabra
+          if linea != "" then
+            prueba = linea + " " + palabra
+          end
+  
+          if screen.textWidth(prueba, tamano) > anchoMaximo and linea != "" then
+            lineas.push(linea)
+            linea = palabra
+          else
+            linea = prueba
+          end
+        end
       end
   
-      //Una vez comprobada la longitud se mete en el vector
-      if screen.textWidth(prueba, tamano) > anchoMaximo and linea != "" then
-        lineas.push(linea)
-        linea = palabra
-      else
-        linea = prueba
-      end
-    end
-  
-    if linea != "" then
-      lineas.push(linea)
+      lineas.push(linea)   // también guarda líneas vacías ("##" = línea en blanco)
     end
   
     return lineas
   end
+
+
   
 end

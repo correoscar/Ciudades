@@ -4,20 +4,20 @@ Help = class
   // CONSTRUCTOR
   // ****************
   constructor = function()
+    print("Llega a help")
   
-    print("Llega a Help")
-
+    //Cargar fuentes  
+    screen.loadFont("MisterPixel")
+    screen.setColor("#fff")
     l = new Language
     //Limpiamos pantalla
     screen.clear
-    screen.loadFont("MisterPixel")
     
     //Obtenemos texto 
     titulo = l.getPhrase("ayuda_titulo")
     texto = l.getPhrase("ayuda_texto")
-    
+
   end
-  
   
   // ****************
   // UPDATE
@@ -34,33 +34,79 @@ Help = class
     //Con ratón
     if mouse.press then
         // En volver
-        if mouse.x > -41 and mouse.x < 41 and mouse.y > -95 and mouse.y < -81 then
+        if mouse.x > 97 and mouse.x < 173 and mouse.y > -97 and mouse.y < -81 then
             global.status = "menu"
         end
     end
-    
-    
     
   end
   
   // ****************
   // DRAW
-  // ****************  
+  // ****************
   drawHelp = function()
     
-    screen.setFont("MisterPixel")
+    screen.clear()
     
-    if screen.isFontReady("MisterPixel") then
-      screen.drawText(titulo,9,87,20,"rgb(44,146,197)")
-      screen.drawText(texto,-91,45,8,"rgb(227,255,255)")
+    screen.fillRect(0,0,682,366,"rgb(227,255,255)")
+    screen.fillRect(0,0,341,183,"rgb(2,2,2)")
+    screen.drawRect(0,0,341,183,"rgb(2,189,204)")
+    
+    screen.setFont("MisterPixel")
+    screen.setLineWidth(4)
+    screen.drawTextOutline(l.getPhrase("ayuda_titulo"),0,90,14,"rgb(2,2,2)")
+    screen.drawText(l.getPhrase("ayuda_titulo"),0,90,14,"rgb(44,197,197)")
+    
+    //Vamos recortando el texto largo de las instrucciones
+    screen.setDrawAnchor(-1, 1)
+    lineas = dividirTexto(texto, 340, 6)
+    print("Lineas length:" + lineas.length)
+    for i = 0 to lineas.length - 1
+      screen.drawText(lineas[i],-150,63 - (i * 10), 5, "#FFFFFF")
     end
+    screen.setDrawAnchor(0,0)
     
     //Dibujar cuadro de volver
-    screen.drawRoundRect(0,-89,85,16,4,"rgb(65,120,147)")
-    screen.drawText("< VOLVER", 0,-89,10,"#fff")
+    screen.fillRoundRect(135,-89,76,20, 5,"rgb(1,75,106)")
+    screen.fillRoundRect(135,-89,74,16, 4,"rgb(2,189,204)")    
+    screen.drawText("< " + l.getPhrase("boton_volver"), 135,-89,6,"#fff")
     
   end
 
 
+  // ****************
+  // dividirTexto
+  // ****************
+  dividirTexto = function(texto, anchoMaximo, tamano)
+    local salto = "#"
+    local lineas = []
   
-end 
+    // Cada trozo entre "#" es un párrafo que empieza en línea nueva
+    for parrafo in texto.split(salto)
+      local linea = ""
+  
+      for palabra in parrafo.split(" ")
+        if palabra != "" then            // ignora espacios dobles
+          local prueba = palabra
+          if linea != "" then
+            prueba = linea + " " + palabra
+          end
+  
+          if screen.textWidth(prueba, tamano) > anchoMaximo and linea != "" then
+            lineas.push(linea)
+            linea = palabra
+          else
+            linea = prueba
+          end
+        end
+      end
+  
+      lineas.push(linea)   // también guarda líneas vacías ("##" = línea en blanco)
+    end
+  
+    return lineas
+  end
+
+
+  
+end

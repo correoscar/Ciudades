@@ -17,6 +17,10 @@ Submenu = class
     sub_titulo = ""
     sub_texto = ""
     sub_sprite = "" 
+    sub_movilidad = 0
+    sub_ambiente = 0
+    sub_bienestar = 0
+    sub_recursos = 0
   end
 
 
@@ -53,13 +57,56 @@ Submenu = class
       screen.drawRoundRect(150, -23, 50, this.sub_height, 2, "rgb(44,146,197)")
     end
     
+    //Comprobado si mostramos texto
     if this.sub_estado == "ok" then
-      screen.drawText(sub_titulo,151,-4,4,"rgb(0,2,2)")
+      
+      //Textos
+      screen.fillRoundRect(150,-46, 52, 15, 2,"rgb(0,131,197)")
+      screen.fillRoundRect(150,-4, 50, 10, 2,"rgb(0,131,197)")
+      screen.setLineWidth(1)
+      
+      screen.drawText(sub_titulo,151,-4,4,"rgb(227,255,255)")
       local y = -12
       for l in this.sub_texto.split("\n")
         screen.drawText(l, 151, y, 3, "rgb(0,2,2)")
         y -= 5
       end
+      
+      //Valores del edificio
+      screen.fillRound(131,-45.5,11,11,"rgb(28,179,255)")
+      screen.drawRound(131,-45.5,11,11,"rgb(16,103,147)")
+      if this.sub_movilidad > 0 then
+        screen.drawText("+" + this.sub_movilidad, 132,-45,4.5,"rgb(16,103,147)")
+      else
+        screen.drawText(this.sub_movilidad, 132,-45,4.5,"rgb(16,103,147)")
+      end
+      
+      screen.fillRound(143,-45.5,11,11,"rgb(179,255,28)")
+      screen.drawRound(143,-45.5,11,11,"rgb(103,147,16)")
+      if this.sub_ambiente > 0 then      
+        screen.drawText("+" + this.sub_ambiente, 144,-45,4.5,"rgb(103,147,16)")
+      else
+        screen.drawText(this.sub_ambiente, 144,-45,4.5,"rgb(103,147,16)")
+      end
+      
+      screen.fillRound(155.8,-45.5,11,11,"rgb(255,28,28)")
+      screen.drawRound(155.8,-45.5,11,11,"rgb(147,16,16)")
+      if this.sub_bienestar > 0 then      
+        screen.drawText("+" + this.sub_bienestar, 156,-45,4.5,"rgb(147,16,16)")
+      else
+        screen.drawText(this.sub_bienestar, 156,-45,4.5,"rgb(147,16,16)")
+      end
+      
+      screen.fillRound(169,-45.5,11,11,"rgb(255,179,28)")
+      screen.drawRound(169,-45.5,11,11,"rgb(147,60,16)")
+      if this.sub_recursos > 0 then      
+        screen.drawText("+" + this.sub_recursos, 169.8,-45,4.5,"rgb(147,60,16)")      
+      else
+        screen.drawText(this.sub_recursos, 169.8,-45,4.5,"rgb(147,60,16)")      
+      end
+      
+      screen.setLineWidth(1)
+      
     end
     
   end
@@ -76,14 +123,24 @@ Submenu = class
   // *****************    
   // Abrir el panel
   // *****************    
-  abrirSubmenu = function(titulo, mensaje, icono)
+  abrirSubmenu = function(titulo, mensaje, icono, movilidad, ambiente, bienestar, recursos)
     print("Titulo: " + titulo)
     print("Descripcion: " + mensaje)
     print("Sprite: " + icono)
     this.sub_height = 0
     this.sub_estado = "abriendo"
     this.sub_titulo = titulo
+    screen.setDrawAnchor(-1, 1)
     this.sub_texto = partirTexto(mensaje)
+    screen.setDrawAnchor(0, 0)
+    
+    //Valoers
+    this.sub_movilidad = movilidad
+    this.sub_ambiente = ambiente
+    this.sub_bienestar = bienestar
+    this.sub_recursos = recursos
+    
+    
     print("abriendo submenu")
     return icono
   end

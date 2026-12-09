@@ -10,7 +10,7 @@ Game = class
     l = new Language
     m = new Mapa
     s = new Submenu
-
+    
     //Fuente
     screen.loadFont("MisterPixel")
     
@@ -39,12 +39,12 @@ Game = class
     
     //Construcciones
     buildings = [
-    new Building("1", "Viviendas", "Unifamiliar","bla bla bla bla bla bla bla bla blA BLA BLA BLA BLA", 0, 1, 2, 1),
-    new Building("2", "Viviendas", "Apartamentos","BLE BLE BELE BLE CLE CLD ELLE ELLD LELELE LEL ELLE LE", 0, 1, 2, 1),
-    new Building("3", "Viviendas", "Residencial","CKCK CKKC KKC KKC CCKKCCC  KKKC KKC KKC KKKC  CCC KK", 0, 1, 2, 1),
-    new Building("4", "Viviendas", "Bloque viviendas","DFF DDKK DKK DKK KKD KKKD KKKD KKKD KKKD KKD KKKD KKDD", 0, 1, 2, 1),
-    new Building("5", "Viviendas", "Gran bloque v.","RKKR KKR KK RKK RKK RKKWKKW KWKW KWK WKKK WKKW KKWKK WKKW", 0, 1, 2, 1),
-    new Building("6", "Viviendas", "Residencia","EJE JE JJEJJ EJJJE JJSJJ SJJ SJJ SJJ SJJJ SJJJJ SJJJS JJJS JJ", 0, 1, 2, 1),
+    new Building("1", "Viviendas", "Unifamiliar","", 0, 1, 2, 1),
+    new Building("2", "Viviendas", "Apartamentos","", 0, 1, 2, 1),
+    new Building("3", "Viviendas", "Residencial","", 0, 1, 2, 1),
+    new Building("4", "Viviendas", "Bloque viviendas","", 0, 1, 2, 1),
+    new Building("5", "Viviendas", "Gran bloque v.","", 0, 1, 2, 1),
+    new Building("6", "Viviendas", "Residencia","", 0, 1, 2, 1),
     new Building("7", "Viviendas", "Hotel","", 0, 1, 2, 1),
     new Building("8", "Viviendas", "Gran Hotel","", 0, 1, 2, 1),
     
@@ -121,6 +121,10 @@ Game = class
     //Tiempo
     tiempo = 10*60
     
+    //Idioma
+    l.setLanguage(idioma)
+    print("Inicio de partido con idioma " + idioma)
+    
     //Marcadores
     movilidad = 0
     mambiente = 0
@@ -185,12 +189,27 @@ Game = class
         end
         
         //Elementos del menu de seleccion de edificio
-        
         for i=1 to buildings.length by 1
           if (spriteHit(mouse.x, mouse.y, "" + i)) then
             if (i > -1) then
-              print("Edificio seleccionado " + i)
-              s.abrirSubmenu(buildings[i-1].nombre,buildings[i-1].descripcion,i-1)
+              
+              nombreVar = buildings[i-1].nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
+              edificio = l.getPhrase("" + nombreVar)
+              descripcion = l.getPhrase(nombreVar + "_detalle")
+              valor_movilidad = buildings[i-1].movilidad
+              valor_mAmbiente = buildings[i-1].ambiental
+              valor_bienestar = buildings[i-1].bienestar
+              valor_recursos = buildings[i-1].recursos
+
+              print("Edificio seleccionado " + i + " con nombre:" + edificio + ", variable: " + nombreVar)              
+              print("Edificio:" + this.edificio)
+              print("Descripcion Edificio:" + this.descripcion)
+              print("Movilidad: " + valor_movilidad)
+              print("ambiental: " + valor_mAmbiente)
+              print("bienestar: " + valor_bienestar)
+              print("recursos: " + valor_recursos)
+              print("************************")
+              s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
               edificio_seleccionado = i
               pasa = true
             end
@@ -258,11 +277,13 @@ Game = class
         
     
         //TITULO
-        screen.drawTextOutline(l.getPhrase("menu_titulo"),-160,91,5,"rgb(44,146,197)")
-        screen.drawText(l.getPhrase("menu_titulo"),-160,91,5,"rgb(227,255,255)")
-        screen.drawTextOutline(l.getPhrase("menu_titulo_2"),-138,82,10,"rgb(44,146,197)")
-        screen.drawText(l.getPhrase("menu_titulo_2"),-138,82,10,"rgb(227,255,255)")
-    
+        screen.setLineWidth(1)
+        screen.drawTextOutline(l.getPhrase("menu_titulo"),-152,91,7,"rgb(170,227,255)")
+        screen.drawText(l.getPhrase("menu_titulo"),-152,91,7,"rgb(0,70,105)")
+        screen.setLineWidth(3)
+        screen.drawTextOutline(l.getPhrase("menu_titulo_2"),-140,80,9,"rgb(0,131,197)")
+        screen.drawText(l.getPhrase("menu_titulo_2"),-140,80,9,"rgb(227,255,255)")
+        screen.setLineWidth(2)
 
         //RELOJ
         screen.fillRoundRect(151,85,50,20,4,"rgb(227,255,255)")
@@ -294,8 +315,10 @@ Game = class
         
         //Panel de selección de casa
         screen.fillRoundRect(-151,0,48,136, 5,"rgb(198,236,255)")
+        screen.fillRoundRect(-151,61,48,12, 1,"rgb(22,138,197)")
         screen.drawRoundRect(-151,0,48,136, 5,"rgb(44,146,197)")
-        screen.drawText("" + categories[pagina_actual - 1],-151,60,4,"rgb(33,147,147)")
+        
+        screen.drawText("" + categories[pagina_actual - 1],-151,61,4,"rgb(227,255,255)")
         _x = -163
         _y = 48
         for build in buildings
@@ -320,20 +343,24 @@ Game = class
         end
         
         //FLECHAS
+        if (pagina_actual <= 1) then
+          screen.setAlpha(0.5)
+        end
         screen.drawSprite("flecha_izq",-166,-60,10,10)
+        screen.setAlpha(1)
+
+        if (pagina_actual >= 6) then
+          screen.setAlpha(0.5)
+        end
         screen.drawSprite("flecha_der",-137,-60,10,10)
-        
+        screen.setAlpha(1)
         
     
         //Botón de salir
         screen.fillRoundRect(158,-89,29,12, 5,"rgb(227,255,255)")
         screen.drawRoundRect(158,-89,29,12, 5,"rgb(44,146,197)")
         screen.drawText(l.getPhrase("boton_salir"),159,-89,5,"rgb(16,147,147)")
-    
-    
-    
-    
-    
+
   end
   
   

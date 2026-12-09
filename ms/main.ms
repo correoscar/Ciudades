@@ -3,6 +3,7 @@ init = function()
   //Estado general del juego
   // menu, game, ranking, end
   status = "menu" 
+  ultimoStatus = "menu"
   debugState = "off"
   
   //Clases
@@ -21,7 +22,7 @@ init = function()
   bienestar = 0 //grado de satisfacción de las personas
   economía = 0 // grado de riqueza de la ciudad
   recursos = 0 // consumo de recursos y su reciclado
-  cambioEstado = 0
+  global cambioEstado = 0
   
   //Probando fuentes
   /*
@@ -50,11 +51,19 @@ end
 //UPDATE
 update = function()
   
+  //Detección de cambio de escena
+  if (status != ultimoStatus) then //Cambio de estado 
+    cambioEstado = 1
+    ultimoStatus = status
+  end
+  
+  //Gestión de estados
   if status == "menu" then
     menu.updateMenu()
   elsif status == "game" then
     if (cambioEstado == 1) then
       game.init()
+      print("Pasa por game init")
       cambioEstado = 0
     else
       game.updateGame()
