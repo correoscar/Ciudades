@@ -8,7 +8,7 @@ init = function()
   
   //Clases
   musica = new Music
-  lan = new Language
+  //lan = new Language
   debug = new Debug
   credits = new Credits
   help = new Help
@@ -17,11 +17,6 @@ init = function()
   
   
   //Parametros del juego
-  movilidad = 0 // calidad de la movilidad
-  medioambiente = 0 // calidad medioambiental
-  bienestar = 0 //grado de satisfacción de las personas
-  economía = 0 // grado de riqueza de la ciudad
-  recursos = 0 // consumo de recursos y su reciclado
   global cambioEstado = 0
   
   //Probando fuentes
@@ -62,7 +57,7 @@ update = function()
     menu.updateMenu()
   elsif status == "game" then
     if (cambioEstado == 1) then
-      game.init()
+      game.init(menu.getIdioma())
       print("Pasa por game init")
       cambioEstado = 0
     else

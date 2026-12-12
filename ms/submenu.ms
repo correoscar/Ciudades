@@ -73,6 +73,7 @@ Submenu = class
       end
       
       //Valores del edificio
+      //Azul
       screen.fillRound(131,-45.5,11,11,"rgb(28,179,255)")
       screen.drawRound(131,-45.5,11,11,"rgb(16,103,147)")
       if this.sub_movilidad > 0 then
@@ -81,14 +82,16 @@ Submenu = class
         screen.drawText(this.sub_movilidad, 132,-45,4.5,"rgb(16,103,147)")
       end
       
+      //Verde
       screen.fillRound(143,-45.5,11,11,"rgb(179,255,28)")
       screen.drawRound(143,-45.5,11,11,"rgb(103,147,16)")
       if this.sub_ambiente > 0 then      
-        screen.drawText("+" + this.sub_ambiente, 144,-45,4.5,"rgb(103,147,16)")
+        screen.drawText("+" + this.sub_ambiente, 143.5,-45,4.5,"rgb(103,147,16)")
       else
-        screen.drawText(this.sub_ambiente, 144,-45,4.5,"rgb(103,147,16)")
+        screen.drawText(this.sub_ambiente, 143.5,-45,4.5,"rgb(103,147,16)")
       end
       
+      //Rojo
       screen.fillRound(155.8,-45.5,11,11,"rgb(255,28,28)")
       screen.drawRound(155.8,-45.5,11,11,"rgb(147,16,16)")
       if this.sub_bienestar > 0 then      
@@ -97,6 +100,7 @@ Submenu = class
         screen.drawText(this.sub_bienestar, 156,-45,4.5,"rgb(147,16,16)")
       end
       
+      //Naranja
       screen.fillRound(169,-45.5,11,11,"rgb(255,179,28)")
       screen.drawRound(169,-45.5,11,11,"rgb(147,60,16)")
       if this.sub_recursos > 0 then      

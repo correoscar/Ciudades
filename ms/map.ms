@@ -129,12 +129,30 @@ Mapa = class
     end    
     
   // Coloca el edificio en la zona pulsada siempre que sea 0
-  colocarEdificio = function(x, y, edificio)
+  colocarEdificio = function(x, y, edificio, build)
 
-    print("Llega a colocar " + x + ", " + y)
-    print("Buscando entre x:" + (x - ANCHO_PASO/2)  + ", " + (x + ANCHO_PASO/2))
-    print("               y:" + (y - ALTO_PASO/2)  + ", " + (y + ALTO_PASO/2))
-  
+    print("Llega a colocalEdificio")
+
+    //print("Llega a colocar " + x + ", " + y)
+    //print("Buscando entre x:" + (x - ANCHO_PASO/2)  + ", " + (x + ANCHO_PASO/2))
+    //print("               y:" + (y - ALTO_PASO/2)  + ", " + (y + ALTO_PASO/2))
+    
+    print("Build: " + build.id)
+    print("Categoría: " + build.categoria)
+    print("Nombre: " + build.nombre)
+    print("Descripcion: " + build.descripcion)
+    print("Movilidad: " + build.movilidad)
+    print("Ambiental: " + build.ambiental)
+    print("Bienestar: " + build.bienestar)
+    print("Recursos: " + build.recursos)          
+    
+    c = new Credits
+    c.movilidad = build.movilidad
+    c.ambiental = build.ambiental
+    c.bienestar = build.bienestar
+    c.recursos = build.recursos
+
+    //Buscando posición
     for fila = 0 to mapa.length - 1
       local desfase = 0
       if fila % 2 == 0 then desfase = ANCHO_PASO/2 end
@@ -148,10 +166,16 @@ Mapa = class
           if mapa[fila][col] == 0 then
             mapa[fila][col] = edificio
           end
-          return 1
+          
+          //Sumando puntos
+          print("Puntos actuales // Movilidad: " + build.movilidad + ", M ambiente: "+ build.ambiental  + ", Bienestar: " + build.bienestar  + " Recursos: " + build.recursos)
+
+          return c
         end
       end
     end
+    
+ 
   
     print("No hay casilla en esa posición")
     return 0

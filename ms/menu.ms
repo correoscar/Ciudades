@@ -36,7 +36,6 @@ Menu = class
   // INIT
   // ****************
   init = function()
-    
     musica = audio.playMusic("musica1",1,1)	
   end
 
@@ -60,6 +59,7 @@ Menu = class
             print("¡Has hecho clic en JUGAR!")
             global.status = "game"
             global.tiempo = 60*10
+            
         end
         
         // Ayuda
@@ -189,6 +189,10 @@ Menu = class
     radianes = punto.angulo * PI / 180
     punto.y = punto.x + punto.velocity * cos(radianes)
     punto.y = punto.y + punto.velocity * sin(radianes)
+  end
+  
+  getIdioma = function()
+    return idioma
   end
   
 end
