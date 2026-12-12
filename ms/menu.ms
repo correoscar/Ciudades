@@ -36,7 +36,7 @@ Menu = class
   // INIT
   // ****************
   init = function()
-    musica = audio.playMusic("musica1",1,1)	
+    global musica = audio.playMusic("musica1",1,1)	
   end
 
   // *****************    
@@ -54,9 +54,13 @@ Menu = class
   
     //Con ratón
     if mouse.press then
+      
+        print("X:" + mouse.x + " Y:" + mouse.y  )
+      
         // En Jugar
-        if mouse.x > -30 and mouse.x < 43 and mouse.y > -52 and mouse.y < -37 then
+        if mouse.x > -30 and mouse.x < 43 and mouse.y > -45 and mouse.y < -26 then
             print("¡Has hecho clic en JUGAR!")
+            musica.stop()
             global.status = "game"
             global.tiempo = 60*10
             

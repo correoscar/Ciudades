@@ -23,13 +23,14 @@ Game = class
     global mambiente = 0
     global bienestar = 0
     global recursos = 0
+    global topPuntos = 10
     
     //Tiempo
     tiempo = 60*10
     edificio_seleccionado = -1
     
     //Panel casas
-    pagina_actual = 1
+    global pagina_actual = 1
     max_pagina = 5
     _x = -163
     _y = 38
@@ -62,8 +63,8 @@ Game = class
     
     // Empresas
     new Building("17", "Empresas", "Fábrica","", -2, -3, -1, 1),
-    new Building("18", "Empresas", "Oficinas","", -1, 0, 0, 0),
-    new Building("19", "Empresas", "Centro logístico","", -3, -2, 0, 0),
+    new Building("18", "Empresas", "Centro logístico","", -3, -2, 0, 0),
+    new Building("19", "Empresas", "Oficinas","", -1, 0, 0, 0),
     new Building("20", "Empresas", "Planta solar","", 0, 2, 0, 3),
     new Building("21", "Empresas", "Parque eólico","", 0, 2, -1, 3),
     new Building("22", "Empresas", "Centro de datos","", 0, -2, 0, -2),
@@ -117,7 +118,7 @@ Game = class
   // ****************
   init = function(idioma)
     
-    musica = audio.playMusic("musica2")	
+    musica = audio.playMusic("musica2", 1)	
     
     //Tiempo
     tiempo = 10*60
@@ -192,42 +193,45 @@ Game = class
         //Elementos del menu de seleccion de edificio
         for i=1 to buildings.length by 1
           
-          //Vamos a limitar la posición donde se localiza un edificio
-          if (spriteHit(mouse.x, mouse.y, "" + i)) then
-            if (i > -1) then
-              
-              nombreVar = buildings[i-1].nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
-              edificio = l.getPhrase("" + nombreVar)
-              descripcion = l.getPhrase(nombreVar + "_detalle")
-              valor_movilidad = buildings[i-1].movilidad
-              valor_mAmbiente = buildings[i-1].ambiental
-              valor_bienestar = buildings[i-1].bienestar
-              valor_recursos = buildings[i-1].recursos
-
-              print("Edificio seleccionado " + i + " con nombre:" + edificio + ", variable: " + nombreVar)              
-              print("Edificio:" + edificio)
-              print("Descripcion Edificio:" + descripcion)
-              print("Movilidad: " + valor_movilidad)
-              print("ambiental: " + valor_mAmbiente)
-              print("bienestar: " + valor_bienestar)
-              print("recursos: " + valor_recursos)
-              print("************************")
-              s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
-              edificio_seleccionado = i
-              pasa = true
-            end
-          end    
+          //Vamos a limitar la posición donde se localiza un edificio, sino nos abre el menú con
+          // los edificios del tablero.
+          if (mouse.x > -173.59375 and mouse.x < -128.59375) and (mouse.y > -54.6875 and mouse.y < 54.6875) then
+            print ("*** Posicion X:" + mouse.x + ", Posocion y:" + mouse.y)
+            if (spriteHit(mouse.x, mouse.y, "" + i)) then
+              if (i > -1) then
+                
+                nombreVar = buildings[i-1].nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
+                edificio = l.getPhrase("" + nombreVar)
+                descripcion = l.getPhrase(nombreVar + "_detalle")
+                valor_movilidad = buildings[i-1].movilidad
+                valor_mAmbiente = buildings[i-1].ambiental
+                valor_bienestar = buildings[i-1].bienestar
+                valor_recursos = buildings[i-1].recursos
+  
+                print("Edificio seleccionado " + i + " con nombre:" + edificio + ", variable: " + nombreVar)              
+                print("Edificio:" + edificio)
+                print("Descripcion Edificio:" + descripcion)
+                print("Movilidad: " + valor_movilidad)
+                print("ambiental: " + valor_mAmbiente)
+                print("bienestar: " + valor_bienestar)
+                print("recursos: " + valor_recursos)
+                print("************************")
+                s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
+                edificio_seleccionado = i
+                pasa = true
+                break
+              end
+            end    
+          end
         end
         
         //Ahora que zona de la ciudad ha seleccionado
         if (spriteHit(mouse.x, mouse.y, "" + 0) and edificio_seleccionado > 0 and pasa==false) then
           print("Ratón en posición x:" + mouse.x + ", y:"+ mouse.y)
           print("Clic en mapa: " + ", edificio seleccionado: " + edificio_seleccionado)
-          print("Builing:" + buildings[i-1])
-          credit = new Credits
           credit = m.colocarEdificio(mouse.x, mouse.y, edificio_seleccionado, buildings[edificio_seleccionado-1])
           sumarPuntos(credit)
-          print("Puntos actualizados // Movilidad: " + movilidad + ", M. ambiente: "+ ambiental  + ", Bienestar: " + bienestar  + " Recursos: " + recursos)
+          print("Puntos actualizados // Movilidad: " + movilidad + ", M. ambiente: "+ mambiente  + ", Bienestar: " + bienestar  + " Recursos: " + recursos)
         end
         
     end
@@ -293,36 +297,36 @@ Game = class
         screen.drawText( minutes + ":" + seconds,152,86,10,"rgb(0,2,2)")
 
 
+
         //Panel de marcadores
         screen.fillRoundRect(151,36,50,62,4,"rgb(227,255,255)")
         screen.drawRoundRect(151,36,50,62,4,"rgb(44,146,197)")
         
-        //Marcadores
         screen.drawText(l.getPhrase("movilidad"),140,60,3.5,"rgb(58,105,105)")
         
-        
-        temp_movilidad = (0 * 41) / 100 // 0% = 0 -- 100% = 41 
-        barra_movilidad = 130.5 + temp_movilidad / 2
+        temp_movilidad = (movilidad / topPuntos) * 41 // 0% = 0 -- 100% = 41 
+        barra_movilidad = 130 + temp_movilidad / 2
         screen.fillRoundRect(barra_movilidad,53, temp_movilidad,5,3,"rgb(57,189,255)")
         screen.drawRoundRect(150,53,42 ,6,4,"rgb(16,103,147)")
 
-        temp_bienestar = (0 * 41) / 100 // 0% = 0 -- 100% = 41 
-        barra_bienestar = 130.5 + temp_bienestar / 2
+        temp_bienestar = (mambiente / topPuntos) * 41 // 0% = 0 -- 100% = 41 
+        barra_bienestar = 130 + temp_bienestar / 2
         screen.drawText(l.getPhrase("ambiente"),147,44,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_bienestar,38,temp_bienestar,5,3,"rgb(179,255,28)")
         screen.drawRoundRect(150,38,42,6,4,"rgb(109,147,33)")
           
-        temp_ambiente = (0 * 41) / 100 // 0% = 0 -- 100% = 41 
-        barra_ambiente = 130.5 + temp_ambiente / 2          
+        temp_ambiente = (bienestar / topPuntos) * 41 // 0% = 0 -- 100% = 41 
+        barra_ambiente = 130 + temp_ambiente / 2          
         screen.drawText(l.getPhrase("bienestar"),140,30,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_ambiente,24,temp_ambiente,5,3,"rgb(255,28,28)")
         screen.drawRoundRect(150,24,42,6,4,"rgb(147,16,16)")
           
-        temp_recursos = (0 * 41) / 100 // 0% = 0 -- 100% = 41 
-        barra_recursos = 130.5 + temp_recursos / 2          
+        temp_recursos = (recursos / topPuntos) * 41 // 0% = 0 -- 100% = 41 
+        barra_recursos = 130 + temp_recursos / 2          
         screen.drawText(l.getPhrase("recursos"),140,17,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_recursos,11,temp_recursos,5,3,"rgb(255,189,57)")         
         screen.drawRoundRect(150,11,42,6,4,"rgb(147,109,33)")
+        
         
         
         //Panel de selección de casa
@@ -336,7 +340,7 @@ Game = class
         for build in buildings
           if (build.categoria == categories[pagina_actual - 1]) then
             screen.drawSprite("" + build.id,_x,_y,25,25)
-            screen.drawText(build.nombre,_x,_y - 15,2.5,"rgb(5,43,43)")
+            screen.drawText(build.nombre,_x,_y - 15,2,"rgb(5,43,43)")
             _x = _x + 24
             if (_x > -129) then
               _x = -163      
@@ -346,6 +350,27 @@ Game = class
             //print(build.id + ": " + build.categoria + ": " + categories[pagina_actual - 1] + ":" + build.dibujo)
           end
         end
+                
+        if (pagina_actual == 1) then
+          screen.fillRound(-159,-60,3.5,3.5,"rgb(0,98,147)")
+        elsif (pagina_actual == 2) then
+          screen.fillRound(-156,-60,3.5,3.5,"rgb(0,98,147)")
+        elsif (pagina_actual == 3) then
+          screen.fillRound(-153,-60,3.5,3.5,"rgb(0,98,147)")
+        elsif (pagina_actual == 4) then
+          screen.fillRound(-150,-60,3.5,3.5,"rgb(0,98,147)")
+        elsif (pagina_actual == 5) then
+          screen.fillRound(-147,-60,3.5,3.5,"rgb(0,98,147)")
+        elsif (pagina_actual == 6) then
+          screen.fillRound(-144,-60,3.5,3.5,"rgb(0,98,147)")
+        end
+        
+        screen.fillRound(-159,-60,2,2,"rgb(153,182,197)")
+        screen.fillRound(-156,-60,2,2,"rgb(153,182,197)")
+        screen.fillRound(-153,-60,2,2,"rgb(153,182,197)")
+        screen.fillRound(-150,-60,2,2,"rgb(153,182,197)")
+        screen.fillRound(-147,-60,2,2,"rgb(153,182,197)")
+        screen.fillRound(-144,-60,2,2,"rgb(153,182,197)")
         
 
         //PANEL EXTRA
@@ -382,11 +407,39 @@ Game = class
     print(credit.ambiental)
     print(credit.bienestar)
     print(credit.recursos)
+
+    movilidad = movilidad + credit.movilidad
+    if (movilidad > topPuntos) then
+      movilidad = topPuntos
+    end
+    if (movilidad < 0) then
+      movilidad = 0
+    end
     
-    global movilidad = movilidad + credit.movilidad
-    global mambiente = mambiente + credit.ambiental 
-    global bienestar = bienestar + credit.bienestar 
-    global recursos = recursos + credit.recursos
+    mambiente = mambiente + credit.ambiental
+    if (mambiente > topPuntos) then
+      mambiente = topPuntos
+    end
+    if (mambiente < 0) then
+      mambiente = 0
+    end
+    
+    bienestar = bienestar + credit.bienestar
+    if (bienestar > topPuntos) then
+      bienestar = topPuntos
+    end
+    if (bienestar < 0) then
+      bienestar = 0
+    end
+    
+    recursos = recursos + credit.recursos
+    if (recursos > topPuntos) then
+      recursos = topPuntos
+    end
+    if (recursos < 0) then
+      recursos = 0
+    end
+    
   end
   
   

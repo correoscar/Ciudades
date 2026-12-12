@@ -5,10 +5,10 @@ Mapa = class
     
     ANCHO_PASO = 48
     ALTO_PASO = 12
-    
     ORIGEN_X = -250
     ORIGEN_Y = 150
-    AJUSTE_Y = 0
+    AJUSTE_X = -1.4
+    AJUSTE_Y = -8.4
     
     //Crear mapa aleatorio
     crearMapaDemo = function()
@@ -115,11 +115,11 @@ Mapa = class
     // Dibujar el mapa isométrico escalonado
     drawMap = function(mapa)
 
-      for fila = 0 to mapa.length - 1
+      for fila = 1 to mapa.length - 1
         local desfase = 0
         if fila % 2 == 0 then desfase = 24 end
     
-        for col = 0 to mapa[fila].length - 1
+        for col = 1 to mapa[fila].length - 1
           local px = ORIGEN_X + desfase + col * ANCHO_PASO
           local py = ORIGEN_Y - fila * ALTO_PASO
           //screen.drawSprite("" + mapa[fila][col], px, py, 30, 30)
@@ -153,15 +153,16 @@ Mapa = class
     c.recursos = build.recursos
 
     //Buscando posición
-    for fila = 0 to mapa.length - 1
+    for fila = 1 to mapa.length - 1
       local desfase = 0
       if fila % 2 == 0 then desfase = ANCHO_PASO/2 end
   
-      for col = 0 to mapa[fila].length - 1
-        local px = ORIGEN_X + desfase + col * ANCHO_PASO
+      for col = 1 to mapa[fila].length - 1
+        local px = ORIGEN_X + desfase + col * ANCHO_PASO + AJUSTE_X
         local py = ORIGEN_Y - fila * ALTO_PASO + AJUSTE_Y
   
-        if ((x >= (px - ANCHO_PASO/2) and x <= (px + ANCHO_PASO/2)) and (y >= (py - ALTO_PASO/2) and y <= (py + ALTO_PASO/2))) then
+        //if ((x >= (px - ANCHO_PASO/2) and x <= (px + ANCHO_PASO/2)) and (y >= (py - ALTO_PASO/2) and y <= (py + ALTO_PASO/2))) then
+        if (abs(x - px) / (ANCHO_PASO/2) + abs(y - py) / ALTO_PASO <= 1) then //Mejorando para forma de rombo.
           print("Localizado en fila:" + fila + ",col: " + col)
           if mapa[fila][col] == 0 then
             mapa[fila][col] = edificio
