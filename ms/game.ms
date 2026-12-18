@@ -10,24 +10,30 @@ Game = class
     l = new Language
     m = new Mapa
     s = new Submenu
+    f = new Final
     marcador = new Marcador
+    noti = new Notification
+    finished = false
     
     //Fuente
     screen.loadFont("MisterPixel")
     
     
     //Variables generales
-    
-    //Marcadores
     global movilidad = 0
     global mambiente = 0
     global bienestar = 0
     global recursos = 0
-    global topPuntos = 10
+    global topPuntos = 30
     
     //Tiempo
-    tiempo = 60*10
+    tiempo = 1*60
     edificio_seleccionado = -1
+    conseguido = false
+    
+    //Notificaciones
+    notificacion_texto = ""
+    notificacion_persona = 0
     
     //Panel casas
     global pagina_actual = 1
@@ -37,76 +43,71 @@ Game = class
     dibujo = 1
 
     //Categorias
-    categories = ["Viviendas","Servicios públicos","Empresas", "Cultura y ocio", "Movilidad", "Espacios verdes"]
+    categories = ["Viviendas","Servicios_publicos","Empresas", "Cultura_y_ocio", "Movilidad", "Espacios_verdes"]
     
     //Construcciones
     global buildings = [
-    new Building("1", "Viviendas", "Unifamiliar","", 0, 1, 2, 1),
-    new Building("2", "Viviendas", "Apartamentos","", 0, 1, 2, 1),
-    new Building("3", "Viviendas", "Residencial","", 0, 1, 2, 1),
-    new Building("4", "Viviendas", "Bloque viviendas","", 0, 1, 2, 1),
-    new Building("5", "Viviendas", "Gran bloque v.","", 0, 1, 2, 1),
-    new Building("6", "Viviendas", "Residencia","", 0, 1, 2, 1),
-    new Building("7", "Viviendas", "Hotel","", 0, 1, 2, 1),
-    new Building("8", "Viviendas", "Gran Hotel","", 0, 1, 2, 1),
+    // Viviendas
+    new Building("1", "Viviendas", "Unifamiliar","", -1, -1, 2, -2),
+    new Building("2", "Viviendas", "Apartamentos","", 0, 0, 2, -1),
+    new Building("3", "Viviendas", "Residencial","", 0, 1, 2, -1),
+    new Building("4", "Viviendas", "Bloque viviendas","", 1, 0, 2, -1),
+    new Building("5", "Viviendas", "Gran bloque v.","", 1, -1, 2, -2),
+    new Building("6", "Viviendas", "Residencia","", 0, 0, 3, -1),
+    new Building("7", "Viviendas", "Hotel","", -1, -1, 1, -2),
+    new Building("8", "Viviendas", "Gran Hotel","", -2, -2, 1, -3),
     
     // Servicios públicos
-    new Building("9", "Servicios públicos", "Bomberos","", 0, 1, 2, 1),
-    new Building("10", "Servicios públicos", "Policía","", 1, 0, 2, 0),
-    new Building("11", "Servicios públicos", "Colegio","", -1, 0, 2, 0),
-    new Building("12", "Servicios públicos", "Universidad","", -1, 0, 2, 1),
-    new Building("13", "Servicios públicos", "C. de salud","", 0, 0, 2, 0),
-    new Building("14", "Servicios públicos", "Hospital","", -1, 0, 3, -1),
-    new Building("15", "Servicios públicos", "Reciclaje","", 0, 2, 0, 3),
-    new Building("16", "Servicios públicos", "Depuradora","", 0, 3, -1, 3),
-    //new Building("9", "Servicios públicos", "Ayuntamiento", -1, 0, 1, 1),
+    new Building("9", "Servicios_publicos", "Bomberos","", 0, 1, 2, -1),
+    new Building("10", "Servicios_publicos", "Policía","", 0, 0, 2, -1),
+    new Building("11", "Servicios_publicos", "Colegio","", 0, 0, 3, -1),
+    new Building("12", "Servicios_publicos", "Universidad","", -1, 0, 3, -1),
+    new Building("13", "Servicios_publicos", "C. de salud","", 0, 0, 3, -1),
+    new Building("14", "Servicios_publicos", "Hospital","", -1, 0, 3, -2),
+    new Building("15", "Servicios_publicos", "Reciclaje","", 0, 2, 0, 3),
+    new Building("16", "Servicios_publicos", "Depuradora","", 0, 3, -1, 3),
     
     // Empresas
-    new Building("17", "Empresas", "Fábrica","", -2, -3, -1, 1),
-    new Building("18", "Empresas", "Centro logístico","", -3, -2, 0, 0),
-    new Building("19", "Empresas", "Oficinas","", -1, 0, 0, 0),
+    new Building("17", "Empresas", "Fábrica","", -2, -3, 2, -2),
+    new Building("18", "Empresas", "Centro logístico","", -3, -2, 1, -1),
+    new Building("19", "Empresas", "Oficinas","", -1, 0, 2, -1),
     new Building("20", "Empresas", "Planta solar","", 0, 2, 0, 3),
     new Building("21", "Empresas", "Parque eólico","", 0, 2, -1, 3),
-    new Building("22", "Empresas", "Centro de datos","", 0, -2, 0, -2),
-    new Building("23", "Empresas", "Pequeño comercio","", -1, -1, 2, 0),
-    new Building("24", "Empresas", "Centro comercial","", -1, -1, 2, 0),
+    new Building("22", "Empresas", "Centro de datos","", 0, -1, 1, -3),
+    new Building("23", "Empresas", "Pequeño comercio","", 1, 0, 2, 0),
+    new Building("24", "Empresas", "Centro comercial","", -2, -1, 2, -1),
     
     // Cultura y ocio
-    new Building("25", "Cultura y ocio", "Museo","", 0, 0, 2, 0),
-    new Building("26", "Cultura y ocio", "Cine","", -1, 0, 2, -1),
-    new Building("27", "Cultura y ocio", "Galería de arte","", 0, 0, 2, 0),
-    new Building("28", "Cultura y ocio", "Teatro","", 0, 0, 2, 0),
-    new Building("29", "Cultura y ocio", "Biblioteca","", 0, 0, 2, 0),
-    new Building("30", "Cultura y ocio", "Centro cultural","", 0, 0, 2, 0),
-    new Building("31", "Cultura y ocio", "Auditorio","", -1, 0, 2, -1),
-    new Building("32", "Cultura y ocio", "Sala de conciertos","", -1, 0, 2, -1),
+    new Building("25", "Cultura_y_ocio", "Museo","", 0, 0, 2, -1),
+    new Building("26", "Cultura_y_ocio", "Cine","", 0, 0, 2, -1),
+    new Building("27", "Cultura_y_ocio", "Galería de arte","", 0, 0, 2, 0),
+    new Building("28", "Cultura_y_ocio", "Teatro","", 0, 0, 2, -1),
+    new Building("29", "Cultura_y_ocio", "Biblioteca","", 0, 0, 2, 0),
+    new Building("30", "Cultura_y_ocio", "Centro cultural","", 0, 0, 2, 0),
+    new Building("31", "Cultura_y_ocio", "Auditorio","", -1, 0, 2, -1),
+    new Building("32", "Cultura_y_ocio", "Sala de conciertos","", -1, -1, 2, -1),
     
     // Movilidad
-    new Building("33", "Movilidad", "Estación de tren","", 3, 2, 1, 2),
+    new Building("33", "Movilidad", "Estación de tren","", 3, 1, 1, -1),
     new Building("34", "Movilidad", "Parking","", 1, -2, 0, -1),
-    new Building("35", "Movilidad", "E. autobuses","", 2, 1, 1, 1),
-    new Building("36", "Movilidad", "Intercambiadores","", 3, 1, 1, 1),
-    new Building("37", "Movilidad", "E. bicicletas","", 1, 2, 1, 2),
-    new Building("38", "Movilidad", "Car sharing","", 1, 1, 0, 2),
-    new Building("39", "Movilidad", "Aeropuerto","", 1, 1, 0, 2),
-    new Building("40", "Movilidad", "E. de metro","", 3, 2, 1, 2),
+    new Building("35", "Movilidad", "E. autobuses","", 2, 0, 1, -1),
+    new Building("36", "Movilidad", "Intercambiadores","", 3, 1, 1, -2),
+    new Building("37", "Movilidad", "E. bicicletas","", 2, 2, 1, 0),
+    new Building("38", "Movilidad", "Car sharing","", 1, 1, 0, 1),
+    new Building("39", "Movilidad", "Aeropuerto","", 2, -3, 1, -3),
+    new Building("40", "Movilidad", "E. de metro","", 3, 1, 1, -2),
     
     // Espacios verdes y deportivos
-    new Building("41", "Espacios verdes", "Jardines","", 0, 1, 1, 0),
-    new Building("42", "Espacios verdes", "Parques","", 0, 2, 3, 1),
-    new Building("43", "Espacios verdes", "Zonas deportivas","", 0, 0, 2, 0),
-    new Building("44", "Espacios verdes", "Estadios","", -3, -1, 2, -2),
-    new Building("45", "Espacios verdes", "Bosques urbanos","", 0, 3, 2, 3),
-    new Building("46", "Espacios verdes", "Piscinas","", 0, 0, 2, -2),
-    new Building("47", "Espacios verdes", "Huertos urbanos","", 0, 2, 2, 2),
-    new Building("48", "Espacios verdes", "Polideportivos","", 0, 0, 2, -1)
+    new Building("41", "Espacios_verdes", "Jardines","", 0, 1, 1, -1),
+    new Building("42", "Espacios_verdes", "Parques","", 0, 2, 2, 0),
+    new Building("43", "Espacios_verdes", "Zonas deportivas","", 0, 0, 2, 0),
+    new Building("44", "Espacios_verdes", "Estadios","", -2, -1, 2, -2),
+    new Building("45", "Espacios_verdes", "Bosques urbanos","", 0, 3, 1, 1),
+    new Building("46", "Espacios_verdes", "Piscinas","", 0, 0, 2, -2),
+    new Building("47", "Espacios_verdes", "Huertos urbanos","", 0, 2, 1, 2),
+    new Building("48", "Espacios_verdes", "Polideportivos","", 0, 0, 2, -1)
     ]
     
-    
-    //Creando mapa
-    mapa = []
-    mapa = m.crearMapa()
-    print("Creando mapa")
     
     //Limpiamos pantalla la primera vez.
     screen.clear
@@ -117,11 +118,18 @@ Game = class
   // INIT
   // ****************
   init = function(idioma)
-    
-    musica = audio.playMusic("musica2", 1)	
+
+    //Mapa
+    mapa = []
+    mapa = m.crearMapa()
+    print("Creando mapa")
+
+    //Musica    
+    musica = audio.playMusic("musica2", 1, 1)	
     
     //Tiempo
-    tiempo = 10*60
+    tiempo = 1*60
+    tiempo_notificacion = 10
     
     //Idioma
     l.setLanguage(idioma)
@@ -139,6 +147,12 @@ Game = class
     _x = -163
     _y = 38
     dibujo = 1
+    
+    //Final del juego
+    finished = false
+    
+    //Notificaciones
+    noti.init()
     
   end
 
@@ -168,11 +182,12 @@ Game = class
         if mouse.x > 143 and mouse.x < 170 and mouse.y > -94 and mouse.y < -84 then
             print("¡Has hecho clic en SALIR!")
             global.status = "menu"
+            musica.stop()
             pasa = true
         end
         
         //Flechas del menu izquierda y derecha.
-        if (spriteHit( mouse.x, mouse.y, "flecha_izq")) then
+        if (spriteHit( mouse.x, mouse.y, "flecha_izq") and finished==false) then
           print("Izquierda")
           if (pagina_actual > 1) then
             pagina_actual = pagina_actual - 1
@@ -181,7 +196,7 @@ Game = class
           pasa = true
         end
         
-        if (spriteHit(mouse.x, mouse.y, "flecha_der")) then
+        if (spriteHit(mouse.x, mouse.y, "flecha_der") and finished==false) then
           print("Derecha")
           if (pagina_actual < 6) then
             pagina_actual = pagina_actual + 1
@@ -191,79 +206,103 @@ Game = class
         end
         
         //Elementos del menu de seleccion de edificio
-        for i=1 to buildings.length by 1
-          
-          //Vamos a limitar la posición donde se localiza un edificio, sino nos abre el menú con
-          // los edificios del tablero.
-          if (mouse.x > -173.59375 and mouse.x < -128.59375) and (mouse.y > -54.6875 and mouse.y < 54.6875) then
-            print ("*** Posicion X:" + mouse.x + ", Posocion y:" + mouse.y)
-            if (spriteHit(mouse.x, mouse.y, "" + i)) then
-              if (i > -1) then
-                
-                nombreVar = buildings[i-1].nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
-                edificio = l.getPhrase("" + nombreVar)
-                descripcion = l.getPhrase(nombreVar + "_detalle")
-                valor_movilidad = buildings[i-1].movilidad
-                valor_mAmbiente = buildings[i-1].ambiental
-                valor_bienestar = buildings[i-1].bienestar
-                valor_recursos = buildings[i-1].recursos
-  
-                print("Edificio seleccionado " + i + " con nombre:" + edificio + ", variable: " + nombreVar)              
-                print("Edificio:" + edificio)
-                print("Descripcion Edificio:" + descripcion)
-                print("Movilidad: " + valor_movilidad)
-                print("ambiental: " + valor_mAmbiente)
-                print("bienestar: " + valor_bienestar)
-                print("recursos: " + valor_recursos)
-                print("************************")
-                s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
-                edificio_seleccionado = i
-                pasa = true
-                break
-              end
-            end    
+        if (finished==false) then
+          for i=1 to buildings.length by 1
+            //Vamos a limitar la posición donde se localiza un edificio, sino nos abre el menú con
+            // los edificios del tablero.
+            if (mouse.x > -173.59375 and mouse.x < -128.59375) and (mouse.y > -54.6875 and mouse.y < 54.6875) then
+              //print ("*** Posicion X:" + mouse.x + ", Posocion y:" + mouse.y)
+              if (spriteHit(mouse.x, mouse.y, "" + i)) then
+                if (i > -1) then
+                  
+                  nombreVar = buildings[i-1].nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
+                  edificio = l.getPhrase("" + nombreVar)
+                  descripcion = l.getPhrase(nombreVar + "_detalle")
+                  valor_movilidad = buildings[i-1].movilidad
+                  valor_mAmbiente = buildings[i-1].ambiental
+                  valor_bienestar = buildings[i-1].bienestar
+                  valor_recursos = buildings[i-1].recursos
+    
+                  s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
+                  edificio_seleccionado = i
+                  pasa = true
+                  break
+                end
+              end    
+            end
+          end
+        
+        
+          //Ahora que zona de la ciudad ha seleccionado
+          if (spriteHit(mouse.x, mouse.y, "" + 0) and edificio_seleccionado > 0 and pasa==false) then
+            print("Ratón en posición x:" + mouse.x + ", y:"+ mouse.y)
+            print("Clic en mapa: " + ", edificio seleccionado: " + edificio_seleccionado)
+            credit = m.colocarEdificio(mouse.x, mouse.y, edificio_seleccionado, buildings[edificio_seleccionado-1])
+            sumarPuntos(credit)
+            print("Puntos actualizados // Movilidad: " + movilidad + ", M. ambiente: "+ mambiente  + ", Bienestar: " + bienestar  + " Recursos: " + recursos)
           end
         end
-        
-        //Ahora que zona de la ciudad ha seleccionado
-        if (spriteHit(mouse.x, mouse.y, "" + 0) and edificio_seleccionado > 0 and pasa==false) then
-          print("Ratón en posición x:" + mouse.x + ", y:"+ mouse.y)
-          print("Clic en mapa: " + ", edificio seleccionado: " + edificio_seleccionado)
-          credit = m.colocarEdificio(mouse.x, mouse.y, edificio_seleccionado, buildings[edificio_seleccionado-1])
-          sumarPuntos(credit)
-          print("Puntos actualizados // Movilidad: " + movilidad + ", M. ambiente: "+ mambiente  + ", Bienestar: " + bienestar  + " Recursos: " + recursos)
-        end
-        
     end
-    
+            
+    //Revisando si ha terminado el juego
+    if (movilidad >= topPuntos and mambiente >= topPuntos and bienestar >= topPuntos and recursos >= topPuntos)  then
+        //Objetivo cumplido o tiempo terminado
+        f.init(movilidad, mambiente, bienestar, recursos, tiempo, true)
+        finished = true
+        conseguido = true
+    elsif (tiempo <= 0) then
+        //Objetivo no cumplido
+        f.init(movilidad, mambiente, bienestar, recursos, tiempo, false)
+        finished = true
+        conseguido = false
+    end
+      
+    // Si el juego ha terminado actualizamos posición confetis.
+    if (finished==true and conseguido == true) then
+        //print("Actualizando posicion de los cofetis")
+        f.update()
+    end
     
     //Actualizando el menu extra
     //PANEL EXTRA
     if (s.sub_estado == "abriendo" or s.sub_estado == "cerrando" or s.sub_estado == "ok" ) then
-        
         s.update()
     end
 
-    
-
     //RELOJ
-    total = ceil(tiempo)
-    minutes = floor(total / 60)
-    seconds = total % 60
-    if (minutes.toString().length == 1) then
-      minutes = "0" + minutes
-    end
-        
-    if (seconds.toString().length == 1) then
-      seconds = "0" + seconds
-    end
-    if (tiempo <= 0) then
+    if (finished == false) then
+      total = ceil(tiempo)
+      minutes = floor(total / 60)
+      seconds = total % 60
+      if (minutes.toString().length == 1) then
+        minutes = "0" + minutes
+      end
+          
+      if (seconds.toString().length == 1) then
+        seconds = "0" + seconds
+      end
+      
       //tiempo finalizado
-      global.status = "menu"
-      cambioEstado = 1
+      //if (tiempo <= 0) then
+      //  global.status = "menu"
+      //  cambioEstado = 1
+      //end
+      
+      
     end
     
-
+    //Notifications
+    if (finished == false) then
+      if ceil(tiempo) == 60*tiempo_notificacion then
+        noti.actualizaInfo(movilidad, mambiente, bienestar, recursos, topPuntos)
+        tiempo_notificacion = tiempo_notificacion - 1
+        print("Noti enciende")
+      elsif ceil(tiempo) == 60*tiempo_notificacion + 50 then
+        noti.apaga()
+        //print("Noti apaga")
+      end
+    end
+    
   end
   
   
@@ -334,13 +373,16 @@ Game = class
         screen.fillRoundRect(-151,61,48,12, 1,"rgb(22,138,197)")
         screen.drawRoundRect(-151,0,48,136, 5,"rgb(44,146,197)")
         
-        screen.drawText("" + categories[pagina_actual - 1],-151,61,4,"rgb(227,255,255)")
+        screen.drawText("" + l.getPhrase(categories[pagina_actual - 1]),-151,61,4,"rgb(227,255,255)")
         _x = -163
         _y = 48
         for build in buildings
           if (build.categoria == categories[pagina_actual - 1]) then
             screen.drawSprite("" + build.id,_x,_y,25,25)
-            screen.drawText(build.nombre,_x,_y - 15,2,"rgb(5,43,43)")
+            //print("***" + build.nombre)
+            nombreVar = build.nombre.toLowerCase().replace(" ","_").replace(" ","_").replace(".","").replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u").replace("ñ","n")
+            edificio = l.getPhrase("" + nombreVar)
+            screen.drawText( edificio,_x,_y - 15,2,"rgb(5,43,43)")
             _x = _x + 24
             if (_x > -129) then
               _x = -163      
@@ -391,6 +433,15 @@ Game = class
         screen.drawSprite("flecha_der",-137,-60,10,10)
         screen.setAlpha(1)
         
+        //Panel de notificaciones
+        if (noti.persona > 0) then
+          noti.draw()
+        end
+        
+        //Mostrando pantalla de final del juego
+        if (finished) then
+          f.draw()
+        end
     
         //Botón de salir
         screen.fillRoundRect(158,-89,29,12, 5,"rgb(227,255,255)")

@@ -73,6 +73,13 @@ Help = class
     
   end
 
+  
+  setLanguage = function(idioma)
+    l.setLanguage(idioma)
+    titulo = l.getPhrase("creditos_titulo")
+    texto = l.getPhrase("creditos_texto")
+  end
+
 
   // ****************
   // dividirTexto

@@ -1,14 +1,14 @@
+ESCALA = 0.8
+    
 Mapa = class
   
-    //ANCHO_PASO = 24
-    //ALTO_PASO = 6
-    
-    ANCHO_PASO = 48
-    ALTO_PASO = 12
-    ORIGEN_X = -250
-    ORIGEN_Y = 150
-    AJUSTE_X = -1.4
-    AJUSTE_Y = -8.4
+    ANCHO_PASO = 48 * ESCALA
+    ALTO_PASO = 12 * ESCALA
+    ORIGEN_X = -270 * ESCALA
+    ORIGEN_Y = 150 * ESCALA
+    AJUSTE_X = -1.4 * ESCALA
+    AJUSTE_Y = -8.4 * ESCALA
+    TAM_SPRITE = 60 * ESCALA
     
     //Crear mapa aleatorio
     crearMapaDemo = function()
@@ -117,13 +117,13 @@ Mapa = class
 
       for fila = 1 to mapa.length - 1
         local desfase = 0
-        if fila % 2 == 0 then desfase = 24 end
+        if fila % 2 == 0 then desfase = ANCHO_PASO/2 end
     
         for col = 1 to mapa[fila].length - 1
           local px = ORIGEN_X + desfase + col * ANCHO_PASO
           local py = ORIGEN_Y - fila * ALTO_PASO
           //screen.drawSprite("" + mapa[fila][col], px, py, 30, 30)
-          screen.drawSprite("" + mapa[fila][col], px, py, 60, 60)
+          screen.drawSprite("" + mapa[fila][col], px, py, TAM_SPRITE, TAM_SPRITE)
         end
       end
     end    

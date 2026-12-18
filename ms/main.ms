@@ -7,8 +7,6 @@ init = function()
   debugState = "off"
   
   //Clases
-  musica = new Music
-  //lan = new Language
   debug = new Debug
   credits = new Credits
   help = new Help
@@ -54,6 +52,10 @@ update = function()
   
   //Gestión de estados
   if status == "menu" then
+    if (cambioEstado == 1) then
+      menu.init()
+      cambioEstado = 0
+    end
     menu.updateMenu()
   elsif status == "game" then
     if (cambioEstado == 1) then
@@ -64,8 +66,10 @@ update = function()
       game.updateGame()
     end
   elsif status == "help" then
+    help.setLanguage(menu.getIdioma())
     help.updateHelp()
   elsif status == "credits" then
+    credits.setLanguage(menu.getIdioma())
     credits.updateCredits()    
   elsif status == "ranking" then
     updateRanking()

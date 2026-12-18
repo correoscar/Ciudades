@@ -24,18 +24,6 @@ Building = class
     this.recursos = rec
   end
   
-  
-  // ****************
-  // UPDATE
-  // ****************
-  
-  
-    
-  // ****************
-  // DRAW
-  // ****************
-  draw = function()
-    
-  end
+
   
 end

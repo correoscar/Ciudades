@@ -8,6 +8,7 @@ Menu = class
     angle = 45
   end
   
+  volumen = 0
   
   // *****************    
   // CONSTRUCTOR
@@ -17,8 +18,8 @@ Menu = class
       m = new Mapa
       l = new Language
       global idioma = "ES"
-      
-      
+      global volumen = 0
+
       //Generamos el background lleno de casas para el fondo
       mapa = []
       mapa = m.crearMapaDemo()
@@ -36,7 +37,8 @@ Menu = class
   // INIT
   // ****************
   init = function()
-    global musica = audio.playMusic("musica1",1,1)	
+    global.volumen = 0
+    global musica = audio.playMusic("musica1",global.volumen,1)	
   end
 
   // *****************    
@@ -100,6 +102,16 @@ Menu = class
             idioma = "FR"
         end
         
+    end
+    
+    //Volumen de música en fade 
+    if (global.volumen < 1) then
+      global.volumen = global.volumen + 0.1
+      if (global.volumen > 1) then
+        global.volumen = 1
+      end
+      musica.setVolume(global.volumen)
+      //print("Sube volumen" + global.volumen)
     end
     
   end

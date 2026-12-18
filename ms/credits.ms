@@ -60,7 +60,6 @@ Credits = class
     //Vamos recortando el texto largo de las instrucciones
     screen.setDrawAnchor(-1, 1)
     lineas = dividirTexto(texto, 340, 6)
-    print("Lineas length:" + lineas.length)
     for i = 0 to lineas.length - 1
       screen.drawText(lineas[i],-150,63 - (i * 10), 5, "#FFFFFF")
     end
@@ -71,6 +70,13 @@ Credits = class
     screen.fillRoundRect(135,-89,74,16, 4,"rgb(2,189,204)")    
     screen.drawText("< " + l.getPhrase("boton_volver"), 135,-89,6,"#fff")
     
+  end
+  
+  
+  setLanguage = function(idioma)
+    l.setLanguage(idioma)
+    titulo = l.getPhrase("creditos_titulo")
+    texto = l.getPhrase("creditos_texto")
   end
 
 

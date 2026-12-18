@@ -18,19 +18,29 @@ Language = class
         menu_ingles = "Inglés"
         menu_frances = "Francés"
         ayuda_titulo = "Ayuda"
-        ayuda_texto = "Aquí se ve la ayuda del juego."
+        ayuda_texto = "El objetivo de este juego es generar una ciudad donde podamos seguir viviendo en el futuro, teniendo en cuenta varios valores que se convertirán en nuestros objetivos. 
+                       # Consigue una ciudad donde los habitantes tengan casas, edificios o residencias donde poder vivir felices.
+                       # Escoge los mejores elementos de la movilidad para que las personas se puedan mover no solo con el coche.
+                       # Una ciudad necesita servicios de seguridad, mantenimiento, educación y sanidad para que los habitantes vivan bien.
+                       # 
+                       # ¿Cómo funciona?
+                       # - Haz clic sobre los edificios del panel izquierdo; en cada página podrás encontrar más edificios.
+                       # - Al escoger uno, podrás conocer más detalles de ese edificio y cómo afecta a la ciudad.
+                       # - Al hacer clic sobre las diferentes baldosas que todavía no han sido construidas, construirás tu edificio.
+                       # - Ten cuidado: no todos los edificios suman para conseguir ganar. Recuerda que el tiempo es limitado."
+                       
         creditos_titulo = "Créditos"
-        creditos_texto = "Este juego ha sido realizado por Óscar Úrbez dentro de su TFG de Ingenieria Informática de la UOC.
+        creditos_texto = "Este juego ha sido realizado por Óscar Úrbez dentro de su TFG de Ingeniería Informática de la UOC.
                           #
                           # Imágenes
                           # · Este juego contiene iconos basados en la librería de uso gratuito de Magnific.
                           # · Algunas de las imágenes utilizadas en el desarrollo del juego han sido elaboradas con IA de ChatGPT y Claude.
                           #
                           # Música
-                          # · La música de este juego está basado en las librerías de canciones existentes en ElevenLabs, con permiso para uso comercial.
+                          # · La música de este juego está basada en las librerías de canciones existentes en ElevenLabs, con permiso para uso comercial.
                           #
                           # Sonidos
-                          # · Algunos de los sonidos utilizados en los efectos de sonido han sido generados o basados en la plataforma de IA de Eleven Labs."
+                          # · Algunos de los sonidos utilizados en los efectos de sonido han sido generados o basados en la plataforma de IA de ElevenLabs."
 
         boton_salir = "Salir"
         boton_volver = "Volver"
@@ -38,6 +48,14 @@ Language = class
         ambiente = "Medio ambiente"
         bienestar = "Bienestar"
         recursos = "Recursos"
+
+        //Categorias
+        Viviendas = "Viviendas"
+        Servicios_publicos = "Servicios"
+        Empresas ="Empresas"
+        Cultura_y_ocio = "Cultura y ocio"
+        Movilidad = "Movilidad"
+        Espacios_verdes = "Zonas verdes"
 
         //Edificios
         unifamiliar = "Vivienda unifamiliar"
@@ -136,6 +154,15 @@ Language = class
         huertos_urbanos_detalle = "Parcelas donde los vecinos cultivan alimentos. Fomentan la convivencia, la educación ambiental y el consumo local."
         polideportivos = "Polideportivo"
         polideportivos_detalle = "Instalación cubierta con pistas y salas para varios deportes. Ofrece actividad física todo el año."
+        mensaje_bienvenida = "¡Te damos la bienvenida a Mobilopolis! Intenta generar una ciudad que cumpla con los 4 valores de la parte superior. Selecciona un edificio en el panel izquierdo, conoce sus valores y cómo afecta a tu ciudad."
+        mensaje_movilidad = "Creo que tenemos que mejorar la movilidad de la ciudad. Mejórala con transporte público, estaciones de bicicletas o car sharing y evita depender solo del coche."
+        mensaje_ambiente = "Debemos cuidar la calidad ambiental: he medido la calidad del aire y el ruido, y los valores son malos. Mejórala con parques, zonas verdes y energías limpias, y aleja la industria de las viviendas."
+        mensaje_bienestar = "Nuestros ciudadanos no están felices ni bien atendidos. Mejóralo con colegios, centros de salud, viviendas y espacios para el ocio y la cultura."
+        mensaje_recursos = "Cuidado, es importante vigilar los recursos: el agua, la energía y los materiales disponibles. Mejóralos con placas solares, reciclaje y edificios eficientes, sin gastar más de lo necesario."
+        final_mensaje_ok = "¡¡Buen trabajo!!"
+        final_mensaje_ok_texto = "Has conseguido generar el proyecto de inicio de una ciudad sostenible. Recuerda que es necesario contar con los servicios de sanidad, educación, seguridad, vivienda, energía y trabajo, y cuidar del medio ambiente y sus recursos para que esta ciudad pueda prosperar."
+        final_mensaje_ko = "Sigue intentándolo"
+        final_mensaje_ko_texto = "Inténtalo de nuevo: selecciona diferentes tipos de viviendas, empresas y servicios de movilidad. No olvides servicios que generen empleo y lugares que permitan integrar el medio ambiente en la ciudad y cuidar de sus recursos."
       end
 
       EN = object
@@ -149,7 +176,16 @@ Language = class
         menu_ingles = "English"
         menu_frances = "French"
         ayuda_titulo = "Help"
-        ayuda_texto = "This is where the game help is shown."
+        ayuda_texto = "The aim of this game is to create a city where we can keep living in the future, taking into account several values that will become our goals. 
+                       # Build a city where people have houses, buildings or residences where they can live happily.
+                       # Choose the best mobility options so that people do not have to rely only on cars.
+                       # A city needs security, maintenance, education and health services so that its people can live well.
+                       # 
+                       # How does it work?
+                       # - Click on the buildings in the left panel; you will find more buildings on each page.
+                       # - When you choose one, you can see more details about it and how it affects the city.
+                       # - Click on any tile that has not been built on yet to construct your building.
+                       # - Be careful: not every building helps you win. Remember that time is limited."
         creditos_titulo = "Credits"
         creditos_texto = "This game was created by Óscar Úrbez as part of his Bachelor's Final Project in Computer Engineering at the UOC.
                           #
@@ -161,7 +197,7 @@ Language = class
                           # · The music in this game is based on the song libraries available on ElevenLabs, licensed for commercial use.
                           #
                           # Sounds
-                          # · Some of the sound effects were generated by or based on the Eleven Labs AI platform."
+                          # · Some of the sound effects were generated by or based on the ElevenLabs AI platform."
 
         boton_salir = "Exit"
         boton_volver = "Back"
@@ -169,6 +205,14 @@ Language = class
         ambiente = "Environment"
         bienestar = "Well-being"
         recursos = "Resources"
+        
+        //Categorias
+        Viviendas = "Housing"
+        Servicios_publicos = "Services"
+        Empresas = "Business"
+        Cultura_y_ocio = "Culture & leisure"
+        Movilidad = "Mobility"
+        Espacios_verdes = "Green spaces"        
 
         //Edificios
         unifamiliar = "Detached house"
@@ -201,7 +245,7 @@ Language = class
         hospital_detalle = "Handles emergencies, surgery and serious illness. Provides healthcare to a large part of the city."
         reciclaje = "Recycling plant"
         reciclaje_detalle = "Sorts and recovers waste for reuse. Reduces landfill waste and pollution."
-        depuradora = "Water treatment plant"
+        depuradora = "Wastewater treatment plant"
         depuradora_detalle = "Cleans wastewater before returning it to rivers or the sea. Essential for environmental health."
         fabrica = "Factory"
         fabrica_detalle = "Creates jobs and industrial production, but increases noise, heavy traffic and air pollution."
@@ -263,10 +307,19 @@ Language = class
         bosques_urbanos_detalle = "Dense trees within the city. Absorbs CO2, reduces heat and noise, and supports biodiversity."
         piscinas = "Swimming pool"
         piscinas_detalle = "Facility for swimming and cooling off. Encourages sport and leisure, although it uses a lot of water."
-        huertos_urbanos = "Urban gardens"
+        huertos_urbanos = "Community gardens"
         huertos_urbanos_detalle = "Plots where residents grow food. Encourage community life, environmental education and local consumption."
         polideportivos = "Sports centre"
         polideportivos_detalle = "Indoor facility with courts and rooms for many sports. Offers physical activity all year round."
+        mensaje_bienvenida = "Welcome to Mobilopolis! Try to create a city that meets the 4 values shown at the top. Select a building in the left panel, and find out its values and how it affects your city."
+        mensaje_movilidad = "I think we need to improve mobility in the city. Improve it with public transport, bike stations or car sharing, and avoid relying only on cars."
+        mensaje_ambiente = "We must look after the environment: I have measured air quality and noise, and the results are poor. Improve them with parks, green areas and clean energy, and keep industry away from homes."
+        mensaje_bienestar = "Our citizens are neither happy nor well cared for. Improve this with schools, health centres, homes and spaces for leisure and culture."
+        mensaje_recursos = "Careful, it is important to keep an eye on resources: the water, energy and materials available. Improve them with solar panels, recycling and efficient buildings, without using more than necessary."
+        final_mensaje_ok = "Great job!!"
+        final_mensaje_ok_texto = "You have created the starting plan for a sustainable city. Remember that it needs healthcare, education, security, housing, energy and jobs, and that you must care for the environment and its resources so that this city can thrive."
+        final_mensaje_ko = "Keep trying"
+        final_mensaje_ko_texto = "Try again: select different types of homes, companies and mobility services. Don't forget services that create jobs and places that bring nature into the city and care for its resources."
       end
 
       FR = object
@@ -280,9 +333,18 @@ Language = class
         menu_ingles = "Anglais"
         menu_frances = "Français"
         ayuda_titulo = "Aide"
-        ayuda_texto = "Ici s'affiche l'aide du jeu."
+        ayuda_texto = "L'objectif de ce jeu est de créer une ville où nous pourrons continuer à vivre à l'avenir, en tenant compte de plusieurs valeurs qui deviendront nos objectifs. 
+                       # Créez une ville où les habitants disposent de maisons, d'immeubles ou de résidences où vivre heureux.
+                       # Choisissez les meilleures solutions de mobilité pour que les gens ne se déplacent pas uniquement en voiture.
+                       # Une ville a besoin de services de sécurité, d'entretien, d'éducation et de santé pour que ses habitants vivent bien.
+                       # 
+                       # Comment ça marche ?
+                       # - Cliquez sur les bâtiments du panneau de gauche ; chaque page en propose d'autres.
+                       # - En choisissant un bâtiment, vous pourrez en savoir plus sur lui et sur son effet sur la ville.
+                       # - Cliquez sur une case encore non construite pour y construire votre bâtiment.
+                       # - Attention : tous les bâtiments ne vous aident pas à gagner. N'oubliez pas que le temps est limité."
         creditos_titulo = "Crédits"
-        creditos_texto = "Ce jeu a été réalisé par Óscar Úrbez dans le cadre de son projet de fin d'études en Ingénierie Informatique à l'UOC.
+        creditos_texto = "Ce jeu a été réalisé par Óscar Úrbez dans le cadre de son projet de fin d'études en ingénierie informatique à l'UOC.
                           #
                           # Images
                           # · Ce jeu contient des icônes basées sur la bibliothèque gratuite de Magnific.
@@ -292,7 +354,7 @@ Language = class
                           # · La musique de ce jeu est basée sur les bibliothèques de chansons d'ElevenLabs, avec autorisation d'usage commercial.
                           #
                           # Sons
-                          # · Certains effets sonores ont été générés par la plateforme d'IA d'Eleven Labs ou basés sur celle-ci."
+                          # · Certains effets sonores ont été générés par la plateforme d'IA d'ElevenLabs ou basés sur celle-ci."
 
         boton_salir = "Quitter"
         boton_volver = "Retour"
@@ -300,6 +362,14 @@ Language = class
         ambiente = "Environnement"
         bienestar = "Bien-être"
         recursos = "Ressources"
+        
+        //Categorias
+        Viviendas = "Logements"
+        Servicios_publicos = "Services"
+        Empresas = "Entreprises"
+        Cultura_y_ocio = "Culture et loisirs"
+        Movilidad = "Mobilité"
+        Espacios_verdes = "Espaces verts"        
 
         //Edificios
         unifamiliar = "Maison individuelle"
@@ -398,6 +468,15 @@ Language = class
         huertos_urbanos_detalle = "Parcelles où les habitants cultivent des aliments. Favorisent le vivre-ensemble, l'éducation à l'environnement et la consommation locale."
         polideportivos = "Complexe sportif"
         polideportivos_detalle = "Équipement couvert avec terrains et salles pour plusieurs sports. Permet une activité physique toute l'année."
+        mensaje_bienvenida = "Bienvenue à Mobilopolis ! Essayez de créer une ville qui respecte les 4 valeurs affichées en haut. Sélectionnez un bâtiment dans le panneau de gauche, découvrez ses valeurs et son effet sur votre ville."
+        mensaje_movilidad = "Je pense que nous devons améliorer la mobilité de la ville. Améliorez-la avec des transports en commun, des stations de vélos ou l'autopartage, et évitez de dépendre uniquement de la voiture."
+        mensaje_ambiente = "Nous devons protéger l'environnement : j'ai mesuré la qualité de l'air et le bruit, et les résultats sont mauvais. Améliorez-les avec des parcs, des espaces verts et des énergies propres, et éloignez l'industrie des logements."
+        mensaje_bienestar = "Nos citoyens ne sont ni heureux ni bien pris en charge. Améliorez la situation avec des écoles, des centres de santé, des logements et des espaces de loisirs et de culture."
+        mensaje_recursos = "Attention, il est important de surveiller les ressources : l'eau, l'énergie et les matériaux disponibles. Améliorez-les avec des panneaux solaires, le recyclage et des bâtiments efficaces, sans consommer plus que nécessaire."
+        final_mensaje_ok = "Bon travail !!"
+        final_mensaje_ok_texto = "Vous avez créé le projet initial d'une ville durable. N'oubliez pas qu'il lui faut santé, éducation, sécurité, logement, énergie et emploi, et qu'il faut protéger l'environnement et ses ressources pour qu'elle puisse prospérer."
+        final_mensaje_ko = "Continuez d'essayer"
+        final_mensaje_ko_texto = "Réessayez : choisissez différents types de logements, d'entreprises et de services de mobilité. N'oubliez pas les services qui créent de l'emploi et les lieux qui intègrent la nature dans la ville et préservent ses ressources."
       end
 
     end
