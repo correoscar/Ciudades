@@ -22,7 +22,7 @@ Mapa = class
               //Metemos aleatoriamente un edificio entre 1 y 10.
               //mapa[fila][columna] = random.nextInt(10)
               mapa[fila][columna] = random.nextInt(48)
-              print("Mapa: (x: " + fila + " y: " + columna + "): " + mapa[fila][columna])
+              //print("Mapa: (x: " + fila + " y: " + columna + "): " + mapa[fila][columna])
               i=i+1
               
               //Reseteamos el numero de edificio
@@ -46,7 +46,7 @@ Mapa = class
         mapa[fila] = []
         for columna = 1 to 16
               mapa[fila][columna] = 0
-              print("Mapa: (x: " + fila + " y: " + columna + "): " + mapa[fila][columna])
+              //print("Mapa: (x: " + fila + " y: " + columna + "): " + mapa[fila][columna])
               i=i+1
               
               //Reseteamos el numero de edificio
@@ -73,40 +73,23 @@ Mapa = class
       mapa[11][7] = 100
       mapa[11][8] = 114
       mapa[12][7] = 100
-      mapa[13][8] = 100
-      mapa[14][8] = 100
-      mapa[15][9] = 114
-      mapa[16][8] = 100
-      mapa[16][8] = 100
-      mapa[17][8] = 113
-      mapa[18][8] = 100
-      mapa[19][9] = 114
-      mapa[19][8] = 100
-      mapa[20][8] = 100
-      mapa[21][8] = 100
+      mapa[13][7] = 100
+      //mapa[14][8] = 100
+      mapa[15][6] = 100
+      mapa[16][5] = 100
+      mapa[16][5] = 100
+      mapa[17][5] = 100
+      mapa[18][5] = 100
+      mapa[19][6] = 100
+      mapa[20][6] = 100
+      mapa[21][7] = 100
       mapa[22][7] = 100
-      mapa[22][8] = 114
       mapa[23][8] = 100
-      mapa[24][8] = 100
-      mapa[24][7] = 113      
-      mapa[25][8] = 100
-      mapa[26][7] = 100
-      mapa[27][8] = 100
-      mapa[28][7] = 113
-      mapa[28][8] = 100
-      mapa[29][8] = 100
-      mapa[30][7] = 100
-      mapa[31][7] = 100
-      mapa[32][6] = 100
-      mapa[33][6] = 100
-      mapa[33][7] = 114
-      mapa[34][6] = 100
-      mapa[35][7] = 100
       
       //Mobility
-      mapa[15][8] = 201
-      mapa[16][8] = 202
-      mapa[17][9] = 203
+      mapa[13][6] = 201
+      mapa[14][6] = 202
+      mapa[15][7] = 203
       
       return mapa
     end

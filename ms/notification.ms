@@ -2,20 +2,31 @@ Notification = class
   
   texto = ""
   persona = ""
+  idioma = ""
   bienvenida = true
   l = new Language
-  
-  init = function()
+
+  // ****************
+  // INIT
+  // ****************  
+  init = function(lang)
     texto = ""
     persona = ""
     bienvenida = true
+    idioma = lang
+    l.setLanguage(idioma)
   end
-  
-  
+
+  // ****************
+  // UPDATE
+  // ****************    
   update = function()
     
   end
   
+  // ****************
+  // DRAW
+  // ****************   
   draw = function()
     screen.setLineWidth(1)
     screen.drawSprite("person_" + persona,-101,-81,20,40)
@@ -29,6 +40,10 @@ Notification = class
 
   end
   
+  // ****************
+  // apaga
+  // Permite apagar el cartel de explicación
+  // ****************   
   actualizaInfo = function(movilidad, mambiente, bienestar, recursos, topPuntos)
     if (bienvenida) then
       texto = l.getPhrase("mensaje_bienvenida")
@@ -39,28 +54,31 @@ Notification = class
       //calculamos el porcentaje de juego y mostramos uno de los mensajes
       menor = movilidad
       texto = l.getPhrase("mensaje_movilidad")
-      persona = "2"
+      persona = "3"
       if mambiente < menor then
         menor = mambiente
         texto = l.getPhrase("mensaje_ambiente")
-        persona = "3"
+        persona = "4"
       end
       
       if bienestar < menor then
         menor = bienestar
         texto = l.getPhrase("mensaje_bienestar")
-        persona = "4"
+        persona = "5"
       end
       
       if recursos < menor then
         menor = recursos
         texto = l.getPhrase("mensaje_recursos")
-        persona = "5"        
+        persona = "6"        
       end
     end
   end
   
-  
+  // ****************
+  // apaga
+  // Permite apagar el cartel de explicación
+  // ****************  
   apaga = function()
     texto = ""
     persona = ""
@@ -68,6 +86,10 @@ Notification = class
   
   // ****************
   // dividirTexto
+  // texto: texto a dividir
+  // anchoMaximo: número de caracteres máximos
+  // tamano: tamaño de la letra.
+  // RETURN: devuelve el conjunto de lineas
   // ****************
   dividirTexto = function(texto, anchoMaximo, tamano)
     local salto = "#"

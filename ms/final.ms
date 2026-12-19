@@ -19,7 +19,7 @@ Final = class
   // ******************
   // INIT
   // ******************
-  init = function(movilidad, mambiente, bienestar, recursos, tiempo, conseguido)
+  init = function(movilidad, mambiente, bienestar, recursos, tiempo, conseguido, idioma)
     
     l = new Language
       
@@ -37,7 +37,8 @@ Final = class
       global.conseguido = false
     end
     
-    l.setLanguage("ES")
+    l.setLanguage(idioma)
+    print("Iniciado final con idioma: " + idioma)
     
     //Crea confetis
     if (global.conseguido) then

@@ -14,6 +14,8 @@ Game = class
     marcador = new Marcador
     noti = new Notification
     finished = false
+    finished_init = false
+    idioma = "ES"
     
     //Fuente
     screen.loadFont("MisterPixel")
@@ -27,13 +29,15 @@ Game = class
     global topPuntos = 30
     
     //Tiempo
-    tiempo = 1*60
+    tiempo = 8*60
     edificio_seleccionado = -1
     conseguido = false
     
     //Notificaciones
     notificacion_texto = ""
     notificacion_persona = 0
+    
+    final_iniciado = false
     
     //Panel casas
     global pagina_actual = 1
@@ -128,7 +132,7 @@ Game = class
     musica = audio.playMusic("musica2", 1, 1)	
     
     //Tiempo
-    tiempo = 1*60
+    tiempo = 8*60
     tiempo_notificacion = 10
     
     //Idioma
@@ -147,12 +151,14 @@ Game = class
     _x = -163
     _y = 38
     dibujo = 1
+    final_iniciado = false
     
     //Final del juego
     finished = false
     
     //Notificaciones
-    noti.init()
+    this.idioma = idioma
+    noti.init(idioma)
     
   end
 
@@ -245,17 +251,22 @@ Game = class
     end
             
     //Revisando si ha terminado el juego
-    if (movilidad >= topPuntos and mambiente >= topPuntos and bienestar >= topPuntos and recursos >= topPuntos)  then
-        //Objetivo cumplido o tiempo terminado
-        f.init(movilidad, mambiente, bienestar, recursos, tiempo, true)
-        finished = true
-        conseguido = true
-    elsif (tiempo <= 0) then
-        //Objetivo no cumplido
-        f.init(movilidad, mambiente, bienestar, recursos, tiempo, false)
-        finished = true
-        conseguido = false
-    end
+    if (finished == false) then
+      if (movilidad >= topPuntos and mambiente >= topPuntos and bienestar >= topPuntos and recursos >= topPuntos)  then
+          //Objetivo cumplido o tiempo terminado
+          f.init(movilidad, mambiente, bienestar, recursos, tiempo, true, idioma)
+          print("Iniciado final con idioma: " + idioma + " desde game")
+          finished = true
+          conseguido = true
+      elsif (tiempo <= 0) then
+          //Objetivo no cumplido
+          f.init(movilidad, mambiente, bienestar, recursos, tiempo, false, idioma)
+          finished = true
+          conseguido = false
+          print("Iniciado final con idioma: " + idioma + " desde game")
+      end
+    end      
+    
       
     // Si el juego ha terminado actualizamos posición confetis.
     if (finished==true and conseguido == true) then
@@ -341,8 +352,8 @@ Game = class
         screen.fillRoundRect(151,36,50,62,4,"rgb(227,255,255)")
         screen.drawRoundRect(151,36,50,62,4,"rgb(44,146,197)")
         
-        screen.drawText(l.getPhrase("movilidad"),140,60,3.5,"rgb(58,105,105)")
-        
+        screen.drawText(l.getPhrase("movilidad"),140,60,3.5,"rgb(58,89,105)")
+        screen.fillRoundRect(150,53, 42,5,3,"rgb(198,236,255)")
         temp_movilidad = (movilidad / topPuntos) * 41 // 0% = 0 -- 100% = 41 
         barra_movilidad = 130 + temp_movilidad / 2
         screen.fillRoundRect(barra_movilidad,53, temp_movilidad,5,3,"rgb(57,189,255)")
@@ -350,18 +361,21 @@ Game = class
 
         temp_bienestar = (mambiente / topPuntos) * 41 // 0% = 0 -- 100% = 41 
         barra_bienestar = 130 + temp_bienestar / 2
+        screen.fillRoundRect(150,38, 42,5,3,"rgb(227,255,236)")
         screen.drawText(l.getPhrase("ambiente"),147,44,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_bienestar,38,temp_bienestar,5,3,"rgb(179,255,28)")
         screen.drawRoundRect(150,38,42,6,4,"rgb(109,147,33)")
           
         temp_ambiente = (bienestar / topPuntos) * 41 // 0% = 0 -- 100% = 41 
         barra_ambiente = 130 + temp_ambiente / 2          
+        screen.fillRoundRect(150,24, 42,5,3,"rgb(255,227,227)")
         screen.drawText(l.getPhrase("bienestar"),140,30,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_ambiente,24,temp_ambiente,5,3,"rgb(255,28,28)")
         screen.drawRoundRect(150,24,42,6,4,"rgb(147,16,16)")
           
         temp_recursos = (recursos / topPuntos) * 41 // 0% = 0 -- 100% = 41 
         barra_recursos = 130 + temp_recursos / 2          
+        screen.fillRoundRect(150,11, 42,5,3,"rgb(255,246,227)")
         screen.drawText(l.getPhrase("recursos"),140,17,3.5,"rgb(58,105,105)")
         screen.fillRoundRect(barra_recursos,11,temp_recursos,5,3,"rgb(255,189,57)")         
         screen.drawRoundRect(150,11,42,6,4,"rgb(147,109,33)")
@@ -453,12 +467,14 @@ Game = class
   //Suma los puntos al global
   sumarPuntos = function(credit)
     
+    /*
     print("*** SUMANDO VALORES ***")
     print(credit.movilidad)
     print(credit.ambiental)
     print(credit.bienestar)
     print(credit.recursos)
-
+    */
+    
     movilidad = movilidad + credit.movilidad
     if (movilidad > topPuntos) then
       movilidad = topPuntos

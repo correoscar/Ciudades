@@ -162,7 +162,7 @@ Submenu = class
   partirTexto = function(texto)
     
     local lineas = []
-    local maxLinea = 48 //Tamaño max en pixeles
+    local maxLinea = 44 //Tamaño max en pixeles
     local tamano = 3 //Tamño del texto
     
     //Si el tamaño es menor al máximo
