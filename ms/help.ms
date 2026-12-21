@@ -36,6 +36,7 @@ Help = class
         // En volver
         if mouse.x > 97 and mouse.x < 173 and mouse.y > -97 and mouse.y < -81 then
             global.status = "menu"
+            audio.playSound("clic3", 0.5, 1)
         end
     end
     

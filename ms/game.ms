@@ -11,6 +11,8 @@ Game = class
     m = new Mapa
     s = new Submenu
     f = new Final
+    t = new Telemetria
+    
     marcador = new Marcador
     noti = new Notification
     finished = false
@@ -29,7 +31,7 @@ Game = class
     global topPuntos = 30
     
     //Tiempo
-    tiempo = 8*60
+    tiempo = 6*60
     edificio_seleccionado = -1
     conseguido = false
     
@@ -132,8 +134,8 @@ Game = class
     musica = audio.playMusic("musica2", 1, 1)	
     
     //Tiempo
-    tiempo = 8*60
-    tiempo_notificacion = 10
+    tiempo = 6*60
+    tiempo_notificacion = 6
     
     //Idioma
     l.setLanguage(idioma)
@@ -197,6 +199,7 @@ Game = class
           print("Izquierda")
           if (pagina_actual > 1) then
             pagina_actual = pagina_actual - 1
+            audio.playSound("clic1",0.4,0.6)
           end
           s.cerrarSubmenu()
           pasa = true
@@ -206,6 +209,7 @@ Game = class
           print("Derecha")
           if (pagina_actual < 6) then
             pagina_actual = pagina_actual + 1
+            audio.playSound("clic1",0.4,0.6)
           end
           s.cerrarSubmenu()
           pasa = true
@@ -230,6 +234,7 @@ Game = class
                   valor_recursos = buildings[i-1].recursos
     
                   s.abrirSubmenu(edificio, descripcion ,i-1, valor_movilidad,  valor_mAmbiente, valor_bienestar, valor_recursos)
+                  audio.playSound("clic1",0.8,0.8)
                   edificio_seleccionado = i
                   pasa = true
                   break
@@ -255,12 +260,14 @@ Game = class
       if (movilidad >= topPuntos and mambiente >= topPuntos and bienestar >= topPuntos and recursos >= topPuntos)  then
           //Objetivo cumplido o tiempo terminado
           f.init(movilidad, mambiente, bienestar, recursos, tiempo, true, idioma)
+          t.saveResults(tiempo, 1)
           print("Iniciado final con idioma: " + idioma + " desde game")
           finished = true
           conseguido = true
       elsif (tiempo <= 0) then
           //Objetivo no cumplido
           f.init(movilidad, mambiente, bienestar, recursos, tiempo, false, idioma)
+          t.saveResults(tiempo, 0)
           finished = true
           conseguido = false
           print("Iniciado final con idioma: " + idioma + " desde game")

@@ -65,24 +65,27 @@ Menu = class
             musica.stop()
             global.status = "game"
             global.tiempo = 60*10
-            
+            audio.playSound("clic1", 0.5, 1)
         end
         
         // Ayuda
         if mouse.x > -30 and mouse.x < 9 and mouse.y > -96 and mouse.y < -90 then
             print("¡Has hecho clic en AYUDA!")
+            audio.playSound("clic3", 0.5, 1)
             global.status = "help"
         end
         
         // Créditos
         if mouse.x > -3 and mouse.x < 24 and mouse.y > -96 and mouse.y < -91 then
             print("¡Has hecho clic en CREDITOS!")
+            audio.playSound("clic1", 0.5, 1)
             global.status = "credits"
         end
         
         //En idioma español
         if mouse.x > 94 and mouse.x < 112 and mouse.y > -97 and mouse.y < -90 then
             print("Seleccionado español")
+            audio.playSound("clic1", 0.5, 1)
             l.setLanguage("ES")
             idioma = "ES"
         end
@@ -90,6 +93,7 @@ Menu = class
         //En idioma ingles
         if mouse.x > 118 and mouse.x < 136 and mouse.y > -97 and mouse.y < -90 then
             print("Seleccionado ingles")
+            audio.playSound("clic1", 0.5, 1)
             l.setLanguage("EN")
             idioma = "EN"
         end
@@ -98,6 +102,7 @@ Menu = class
         //En frances
         if mouse.x > 142 and mouse.x < 161 and mouse.y > -97 and mouse.y < -90 then
             print("Seleccionado frances")
+            audio.playSound("clic1", 0.5, 1)
             l.setLanguage("FR")
             idioma = "FR"
         end

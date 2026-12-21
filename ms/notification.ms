@@ -45,6 +45,11 @@ Notification = class
   // Permite apagar el cartel de explicación
   // ****************   
   actualizaInfo = function(movilidad, mambiente, bienestar, recursos, topPuntos)
+    
+    //Activamos sonido
+    audio.playSound("speak", 0.5, 1.2)
+    
+    //Miramos mensaje
     if (bienvenida) then
       texto = l.getPhrase("mensaje_bienvenida")
       persona = "1"

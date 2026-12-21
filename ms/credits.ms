@@ -36,6 +36,7 @@ Credits = class
         // En volver
         if mouse.x > 97 and mouse.x < 173 and mouse.y > -97 and mouse.y < -81 then
             global.status = "menu"
+            audio.playSound("clic3", 0.5, 1)
         end
     end
     
@@ -72,7 +73,10 @@ Credits = class
     
   end
   
-  
+  // *********************************************************************
+  // setLanguage
+  // Permite ajustar el idioma y obtener las variables de titulo y texto
+  // *********************************************************************
   setLanguage = function(idioma)
     l.setLanguage(idioma)
     titulo = l.getPhrase("creditos_titulo")
@@ -80,9 +84,13 @@ Credits = class
   end
 
 
-  // ****************
+  // ******************************************************************
   // dividirTexto
-  // ****************
+  // Permite dividir un texto en lineas dependiendo de los parámetros
+  // texto: string a dividir
+  // anchoMaximo: número máximo de caracteres por línea
+  // tamano: tamaño de la fuente utilizada.
+  // ******************************************************************
   dividirTexto = function(texto, anchoMaximo, tamano)
     local salto = "#"
     local lineas = []
