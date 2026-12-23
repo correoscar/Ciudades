@@ -37,6 +37,7 @@ Final = class
       global.conseguido = false
     end
     
+    //IDioma del final
     l.setLanguage(idioma)
     print("Iniciado final con idioma: " + idioma)
     

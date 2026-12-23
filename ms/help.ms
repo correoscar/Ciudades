@@ -60,7 +60,7 @@ Help = class
     
     //Vamos recortando el texto largo de las instrucciones
     screen.setDrawAnchor(-1, 1)
-    lineas = dividirTexto(texto, 340, 6)
+    lineas = dividirTexto(texto, 310, 5)
     print("Lineas length:" + lineas.length)
     for i = 0 to lineas.length - 1
       screen.drawText(lineas[i],-150,63 - (i * 10), 5, "#FFFFFF")
@@ -77,8 +77,8 @@ Help = class
   
   setLanguage = function(idioma)
     l.setLanguage(idioma)
-    titulo = l.getPhrase("creditos_titulo")
-    texto = l.getPhrase("creditos_texto")
+    titulo = l.getPhrase("ayuda_titulo")
+    texto = l.getPhrase("ayuda_texto")
   end
 
 

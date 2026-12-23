@@ -32,6 +32,7 @@ Game = class
     
     //Tiempo
     tiempo = 6*60
+    tiempo_restante = 15
     edificio_seleccionado = -1
     conseguido = false
     
@@ -135,6 +136,7 @@ Game = class
     
     //Tiempo
     tiempo = 6*60
+    tiempo_restante = 15
     tiempo_notificacion = 6
     
     //Idioma
@@ -155,6 +157,10 @@ Game = class
     dibujo = 1
     final_iniciado = false
     
+    //Submenu
+    s.cerrarSubmenu()
+    edificio_seleccionado = 0
+    
     //Final del juego
     finished = false
     
@@ -174,6 +180,11 @@ Game = class
     //Actualizando tiempo
     tiempo -= 1/60
     
+    //Actualizando del tiempo si ha finalizado
+    if (finished) then
+      tiempo_restante-= 1/60
+    end
+    
     //Con táctil
     if (touch.press or mouse.press) and (debugState == "on") then
       //global.status = "game"
@@ -192,6 +203,7 @@ Game = class
             global.status = "menu"
             musica.stop()
             pasa = true
+            s.cerrarSubmenu()
         end
         
         //Flechas del menu izquierda y derecha.
@@ -299,14 +311,14 @@ Game = class
       if (seconds.toString().length == 1) then
         seconds = "0" + seconds
       end
-      
-      //tiempo finalizado
-      //if (tiempo <= 0) then
-      //  global.status = "menu"
-      //  cambioEstado = 1
-      //end
-      
-      
+    end
+    
+    //RELOJ DE SALIDA
+    if (finished == true and tiempo_restante <= 0) then
+      global.status = "menu"
+      musica.stop()
+      pasa = true
+      s.cerrarSubmenu()
     end
     
     //Notifications
@@ -465,10 +477,15 @@ Game = class
         end
     
         //Botón de salir
-        screen.fillRoundRect(158,-89,29,12, 5,"rgb(227,255,255)")
-        screen.drawRoundRect(158,-89,29,12, 5,"rgb(44,146,197)")
-        screen.drawText(l.getPhrase("boton_salir"),159,-89,5,"rgb(16,147,147)")
-
+        if (finished) then
+          screen.fillRoundRect(158,-89,29,12, 5,"rgb(227,255,255)")
+          screen.drawRoundRect(158,-89,29,12, 5,"rgb(44,146,197)")
+          screen.drawText(l.getPhrase("boton_salir") + " [" + floor(tiempo_restante) + "]",159,-89,5,"rgb(16,147,147)")
+        else
+          screen.fillRoundRect(158,-89,29,12, 5,"rgb(227,255,255)")
+          screen.drawRoundRect(158,-89,29,12, 5,"rgb(44,146,197)")
+          screen.drawText(l.getPhrase("boton_salir"),159,-89,5,"rgb(16,147,147)")
+        end
   end
   
   //Suma los puntos al global
